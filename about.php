@@ -8,7 +8,7 @@ function controls($id) {
     echo "<a class='carousel-control-$k' href='#$id' role='button' data-slide='$k'><span class='carousel-control-$k-icon'></span><span class='sr-only'>$t</span></a>";
 }
 ?>
-<link rel="stylesheet" href="css/mim-theme.css?v=3">
+<link rel="stylesheet" href="css/mim-theme.css?v=4">
 <main class="mx">
 <?php require 'include/banner.php'; ?>
 
