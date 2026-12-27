@@ -48,9 +48,49 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
 .mx .js-hide { opacity:0; transform:translateY(40px); }
 .mx .reveal { transition:opacity .7s, transform .7s; }
 @media (prefers-reduced-motion:reduce) { .mx * { animation:none !important; transition:none !important; } }
+
+/* ---- Stage theme ---- */
+.mx { position:relative; isolation:isolate; background:transparent; }
+.mx-bg { position:fixed; inset:-20%; z-index:-1; background:
+  radial-gradient(circle at 20% 25%, #6a1bd1 0, transparent 34%),
+  radial-gradient(circle at 80% 20%, #ff6a00 0, transparent 30%),
+  radial-gradient(circle at 70% 80%, #0077d9 0, transparent 36%),
+  radial-gradient(circle at 20% 85%, #b85c00 0, transparent 30%), #100a22;
+  animation:drift 16s ease-in-out infinite alternate; }
+@keyframes drift { 50% { transform:translate(6%,-5%) rotate(8deg) scale(1.1); } 100% { transform:translate(-6%,5%) rotate(-7deg); } }
+.mx-bg::before, .mx-bg::after { content:''; position:absolute; top:0; left:30%; width:16%; height:100%; transform-origin:top;
+  background:linear-gradient(rgba(255,200,80,.35), transparent 85%); clip-path:polygon(45% 0,55% 0,100% 100%,0 100%); animation:sweep 7s ease-in-out infinite alternate; }
+.mx-bg::after { left:58%; background:linear-gradient(rgba(60,220,255,.3), transparent 85%); animation-delay:-4s; }
+@keyframes sweep { from { transform:rotate(28deg); } to { transform:rotate(-28deg); } }
+.mx .alt { background:rgba(10,6,24,.45); }
+.mx .box { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+.mx .row > .reveal:nth-child(odd) .box { border-radius:34px 10px; }
+.mx .row > .reveal:nth-child(even) .box { border-radius:10px 34px; }
+.mx .box:hover { transform:translateY(-10px) rotate(-1.5deg); border-color:#ffc22e; }
+.mx h2 { font-size:clamp(30px,5.5vw,58px); text-transform:uppercase; transform:rotate(-2deg);
+  background:linear-gradient(90deg,#ffd23f,#ff7a00,#b47bff,#35d6ff,#ffd23f); background-size:300% 100%;
+  -webkit-background-clip:text; background-clip:text; color:transparent; animation:flow 8s linear infinite; }
+.mx h2.js-hide { transform:translateY(40px) rotate(-2deg); }
+@keyframes flow { to { background-position:-300% 0; } }
+
+.mx .beat { text-align:center; padding:48px 12px 24px; font-weight:800; font-size:clamp(38px,9vw,112px); line-height:1.05; text-transform:uppercase; }
+.mx .beat span { display:inline-block; margin:0 .15em; color:#ffd23f; text-shadow:4px 4px 0 #6a1bd1; animation:bop 1.2s ease-in-out infinite; }
+.mx .beat span:nth-child(2) { color:#ff7a00; animation-delay:.15s; }
+.mx .beat span:nth-child(3) { color:#35d6ff; animation-delay:.3s; }
+.mx .beat span:nth-child(4) { color:transparent; -webkit-text-stroke:2px #fff; text-shadow:none; animation-delay:.45s; }
+@keyframes bop { 50% { transform:translateY(-12px) rotate(-3deg); } }
+.mx .eq { display:flex; justify-content:center; align-items:flex-end; gap:5px; height:56px; }
+.mx .eq i { width:7px; height:100%; border-radius:6px; background:linear-gradient(#ffd23f,#ff7a00,#6a1bd1); transform-origin:bottom; animation:eq .9s ease-in-out infinite alternate; }
+@keyframes eq { from { transform:scaleY(.15); } }
+.mx .tape { width:110%; margin:36px -5%; transform:rotate(-3deg); overflow:hidden; white-space:nowrap; background:#ffd23f; color:#140a28; font-weight:800; font-size:24px; padding:12px 0; }
+.mx .tape div { display:inline-block; animation:run 18s linear infinite; }
+@keyframes run { to { transform:translateX(-50%); } }
+.mx-spray { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:1000; }
 </style>
 
 <main class="mx">
+<div class="mx-bg" aria-hidden="true"></div>
+<canvas class="mx-spray" aria-hidden="true"></canvas>
 <div id="myCarousel" class="carousel slide carousel-fade" data-ride="carousel">
   <div class="carousel-inner">
   <?php foreach (rows("SELECT * FROM mainslider ORDER BY id DESC LIMIT 8") as $i => $r): ?>
@@ -70,6 +110,10 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
   <a class="btn-m" href="tel:+918918212479"><i class="fas fa-phone"></i> Call 89182 12479</a>
   <a class="btn-m" href="https://api.whatsapp.com/send?phone=918918212479"><i class="fab fa-whatsapp"></i> WhatsApp us</a>
 </div>
+
+<div class="beat"><span>Dance</span><span>Learn</span><span>Grow</span><span>Together</span></div>
+<div class="eq" aria-hidden="true"><i style="animation-delay:-0.00s"></i><i style="animation-delay:-0.37s"></i><i style="animation-delay:-0.74s"></i><i style="animation-delay:-1.11s"></i><i style="animation-delay:-1.48s"></i><i style="animation-delay:-0.05s"></i><i style="animation-delay:-0.42s"></i><i style="animation-delay:-0.79s"></i><i style="animation-delay:-1.16s"></i><i style="animation-delay:-1.53s"></i><i style="animation-delay:-0.10s"></i><i style="animation-delay:-0.47s"></i><i style="animation-delay:-0.84s"></i><i style="animation-delay:-1.21s"></i><i style="animation-delay:-1.58s"></i><i style="animation-delay:-0.15s"></i><i style="animation-delay:-0.52s"></i><i style="animation-delay:-0.89s"></i><i style="animation-delay:-1.26s"></i><i style="animation-delay:-1.63s"></i><i style="animation-delay:-0.20s"></i><i style="animation-delay:-0.57s"></i><i style="animation-delay:-0.94s"></i><i style="animation-delay:-1.31s"></i></div>
+<div class="tape" aria-hidden="true"><div><span>★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE ★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE ★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE </span><span>★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE ★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE ★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE </span></div></div>
 
 <section><div class="container">
   <h2 class="reveal">What makes MIM different?</h2>
@@ -223,6 +267,31 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
     el.classList.add('js-hide');
     io.observe(el);
   });
+})();
+</script>
+<script>
+/* Spray-paint trail, a nod to the MIM spray can */
+(function () {
+  var c = document.querySelector('.mx-spray');
+  if (!c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var x = c.getContext('2d'), dots = [], on = false, colors = ['#ffd23f', '#ff7a00', '#b47bff', '#35d6ff'];
+  function size() { c.width = innerWidth; c.height = innerHeight; }
+  size(); addEventListener('resize', size);
+  addEventListener('pointermove', function (e) {
+    var col = colors[Math.floor(Date.now() / 700) % 4];
+    for (var i = 0; i < 9; i++) {
+      var a = Math.random() * 6.28, r = Math.random() * 22;
+      dots.push({ x: e.clientX + Math.cos(a) * r, y: e.clientY + Math.sin(a) * r, s: Math.random() * 2.6 + .5, l: 1, c: col });
+    }
+    if (!on) { on = true; requestAnimationFrame(draw); }
+  });
+  function draw() {
+    x.clearRect(0, 0, c.width, c.height);
+    dots = dots.filter(function (d) { return (d.l -= .025) > 0; });
+    dots.forEach(function (d) { x.globalAlpha = d.l; x.fillStyle = d.c; x.beginPath(); x.arc(d.x, d.y, d.s, 0, 6.3); x.fill(); });
+    on = dots.length > 0;
+    if (on) requestAnimationFrame(draw);
+  }
 })();
 </script>
 <?php require_once 'include/footer.php'; ?>
