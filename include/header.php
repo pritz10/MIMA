@@ -112,6 +112,21 @@ body { margin-top:0 !important; padding-top:0 !important; }
 @keyframes regflow { to { background-position:-300% 0; } }
 @keyframes regpulse { 0% { box-shadow:0 0 0 0 rgba(255,150,0,.8); } 100% { box-shadow:0 0 0 13px rgba(255,150,0,0); } }
 @media (prefers-reduced-motion:reduce) { .mim-nav .mim-register { animation:none; } }
+
+/* Orange header bar */
+.mim-nav.navbar { background:linear-gradient(90deg,#ff6a00,#ff8c00,#ff6a00); border-bottom-color:#101010; }
+.mim-name, .mim-name small { color:#101010; }
+.mim-nav .navbar-nav > li > .nav-link { color:#101010 !important; font-weight:800; }
+.mim-nav .navbar-nav > li > .nav-link:hover, .mim-nav .navbar-nav > .show > .nav-link { background:rgba(16,16,16,.14); }
+.mim-nav .navbar-nav > li > .nav-link.is-active { background:#101010; color:#ffb000 !important; }
+.mim-nav .donate i, .mim-nav .donate.is-active i { color:#b31200; }
+.mim-nav .donate.is-active i { color:#ffb000; }
+.mim-toggle { background:#101010; }
+.mim-nav a:focus-visible, .mim-nav button:focus-visible { outline-color:#101010; }
+/* Register: same effects, dark so it stands out on orange */
+.mim-nav .mim-register { background:#101010; color:#ffd23f !important; border-color:#ffd23f; animation:regpulse 1.8s ease-out infinite; }
+@keyframes regpulse { 0% { box-shadow:0 0 0 0 rgba(16,16,16,.6); } 100% { box-shadow:0 0 0 13px rgba(16,16,16,0); } }
+@media (prefers-reduced-motion:reduce) { .mim-nav .mim-register { animation:none; } }
 </style>
 </head>
 <body>
