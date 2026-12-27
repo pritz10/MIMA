@@ -44,3 +44,13 @@
 .mx .page-banner nav { display:inline-block; background:#ff7a00; color:#160a02; font-weight:700; padding:7px 18px; border-radius:30px; font-size:14px; }
 .mx .page-banner nav a { color:#160a02; text-decoration:underline; }
 @media (max-width:575px) { .mx .page-banner { min-height:300px; } }
+/* Camps and store */
+.mx .shot img { width:100%; height:420px; object-fit:cover; border-radius:24px; }
+.mx .perks { list-style:none; padding:0; }
+.mx .perks li { background:rgba(255,255,255,.07); border-left:5px solid #ff7a00; border-radius:14px; padding:14px 18px; margin-bottom:12px; color:#d9d1ca; }
+.mx .perks strong { display:block; color:#ffd23f; }
+.mx .product img { width:100%; height:280px; object-fit:contain; background:#fff; border-radius:18px; padding:8px; }
+.mx .price { color:#ff7a00; font-size:28px; font-weight:800; margin:8px 0; }
+.mx .sizes button, .mim-modal .sizes button { margin:3px; padding:5px 12px; border-radius:20px; border:1px solid #ff7a00; background:transparent; color:#fff; font-size:12px; font-weight:700; cursor:pointer; }
+.mx .sizes button.on, .mim-modal .sizes button.on { background:#ff7a00; color:#101010; }
+.mim-modal img { background:#fff; }
