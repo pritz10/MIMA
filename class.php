@@ -26,7 +26,7 @@ $details = [
              ['Saturday: 4:30 pm to 5:40 pm', 'Sunday: 11:00 am to 12:20 pm']],
 ];
 ?>
-<link rel="stylesheet" href="css/mim-theme.css?v=3">
+<link rel="stylesheet" href="css/mim-theme.css?v=4">
 <main class="mx">
 <?php require 'include/banner.php'; ?>
 
