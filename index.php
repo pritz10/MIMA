@@ -1,807 +1,228 @@
 <?php
 $title = "Mim Dance Academy";
-require_once 'include/header.php'; ?>
-<br><br><br>
-<section>
-<div data-aos="fade-down"  data-aos-duration="1000">
-<div id="myCarousel" class="carousel slide carousel-fade" data-ride="carousel">
-                <ol class="carousel-indicators">
-
-                  <?php
-                    $sql = "select * from mainslider ORDER BY id DESC LIMIT 8";
-                    $result = mysqli_query($connect, $sql);
-                    $count = mysqli_num_rows($result);
-                    $i=0;
-                    foreach($result as $row)
-                     {
-                      $active='';
-                      if($i==0)
-                       {
-                         $active='active';
-                       }
-                  ?>
-
-                      <li data-target="#myCarousel" data-slide-to="<?=$i;?>" class="<?=$active;?>"></li>
-
-                  <?php
-                   $i++;}
-                  ?>
-
-                      </ol>
-
-                    <div class="carousel-inner">
-
-                          <?php
-
-                          $sql = "select * from mainslider ORDER BY id DESC LIMIT 15";
-
-                          $result = mysqli_query($connect, $sql);
-
-                          $count = mysqli_num_rows($result);
-
-                          $i=0;
-
-                          foreach($result as $row)
-
-                          {
-
-                          $active='';
-
-                          if($i==0)
-
-                          {
-
-                          $active='active';
-
-                          }
-
-                          ?>
-
-                          <div class="carousel-item <?=$active;?>">
-
-                          <img class="d-block w-100 " src="<?php echo $row['ImageUrl']; ?>" loading="lazy">
-
-                              <div class="carousel-caption  d-md-block">
-                              <h5><?php echo $row['Title']; ?></h3>
-                              <p class="pt-3"><?php echo $row['Description']; ?></p>
-
-                              <div class="text-center">
-         <div class="outs-agile-buttn mt-lg-3 mt-2">
-         <a href="https://forms.gle/j4pdq6c4mpSUvvoF6" target="_blank" >Register Now !</a>
-                     </div></div>
-                              </div>
-
-                          </div>
-
-                          <?php $i++; } ?>
-
-                        </div>
-
-
-
-                      <a class="carousel-control-prev" href="#myCarousel" role="button" data-slide="prev">
-
-                      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-
-                      <span class="sr-only">Previous</span>
-
-                      </a>
-
-                      <a class="carousel-control-next" href="#myCarousel" role="button" data-slide="next">
-
-                      <span class="carousel-control-next-icon" aria-hidden="true"></span>
-
-                      <span class="sr-only">Next</span>
-
-                      </a>
-
-                      </div>
-
-                      </div>
-
-                      </div>
-
-              </div>
-              </div>
-              </section>
-<!--
-              <section class="about py-lg-4 py-md-3 py-sm-3 py-3" data-aos="zoom-in-up" id="about" style="background: black;">
-         <div class="container py-lg-5 py-md-5 py-sm-4 py-4">
-              <div class="row text-center">
-  <div class="col-sm-12">
-    <div class="card">
-      <div class="card-body" style="background: lightgoldenrodyellow;">
-        <h5 class="card-title">Check our dance classes</h5>
-        <p class="card-text">Talk with our expert team for best guidance</p>
-       <a  class="btn btn-success" href="https://api.whatsapp.com/send?phone=+91 89182 12479&text=Hello, Music in Motion Dance Academy !"style="font-weight: bolder;"><i class='fab fa-whatsapp'></i> Whatsapp us</a>
- <br><br><a class="btn btn-warning" href="tel:+918918212479" style="font-weight: bolder;">Call us at 8918212479</a>
-
-
-       </div>
-    </div>
-  </div>
-
-</div></div></section> -->
-
-<section class="about py-lg-4 py-md-3 py-sm-3 py-3" data-aos="zoom-in-up"  data-aos-once="true"id="about" style="background: black;">
-         <div class="container ">
-              <div class="row text-center">
-  <div class="col-sm-6">
-    <div class="card">
-     <a  href="tel:+918918212479" style="font-weight: bolder;"><img src="files/Images/h.gif" class="img-fluid" alt="Cal Us"></a>
-
-
-  </div>
-
-</div>
-<div class="col-sm-6">
-    <div class="card">
-    <a href="https://api.whatsapp.com/send?phone=+918918212479"  style="font-weight: bolder;"><img src="files/Images/w.png" class="img-fluid" alt="Cal Us"></a>
-
-
-  </div>
-
-</div>
-</div></section>
-      <section class="about py-lg-4 py-md-3 py-sm-3 py-3" id="about">
-         <div class="container py-lg-5 py-md-5 py-sm-4 py-4">
-            <div class="agile-abt-info text-center">
-               <h2>What Makes MIM Different?
-               </h2>
-            </div >
-
-            <p class="text-justify" color="black">How many times a dance teacher has told you that you need to work on your basics like it's the magic button that will suddenly make you a better dancer?
-<br>The truth is that basic moves are overrated and most of the time they don't contribute to your growth as a dancer.
-Don't get us wrong having a strong foundation as a dancer is extremely important but unfortunately, most dance teachers only focus on the technical aspect of dancing, and very few are teaching the psychological element of dancing...
-We believe dancing is 70% mental and 30% physical you can know all the moves and techniques in the world if your mindset is not right you don't stand a chance in the dance industry.
-<br><br><strong>That's why MIM Dance Academy is different not only do we dive deep into the technical aspect of freestyle dancing, but we also equip you with the mental toughness needed to make a name for yourself in the dance industry.
-</strong>  </p>
-
-            <div class="row agile-info-grid pt-lg-4 pt-md-4 pt-3">
-            <div class="col-lg-4 col-md-4 w3layouts-abut-list text-center">
-               <div class="white-shadow" data-aos="zoom-in" data-aos-delay="700" data-aos-once="true" >
-                     <div class="abut-wls-gride-dance">
-                     <img src="files/Images/hip.PNG"  class="rounded-circle" width="150" alt="">
-                     </div>
-                     <div class="abt-sub-info">
-                        <h4>All style dance training</h4>
-                        <p class="text-justify">
-                        Hip-hop dance is one of the most popular styles of dance today—using high energy, dynamic moves set to today’s current music. Hip-hop dancing is a great way to get started in dance for those who just want to have fun.</p>
-                     </div>
-                     <div class="outs-agile-buttn mt-lg-3 mt-2">
-                        <a href="class">Learn more</a>
-                     </div>
-                  </div>
-               </div>
-            <div class="col-lg-4 col-md-4 w3layouts-abut-list text-center">
-                  <div class="white-shadow" data-aos="zoom-in" data-aos-delay="500" data-aos-once="true" >
-                     <div class="abut-wls-gride-dance">
-                        <img src="files/Images/gym.PNG"  class="rounded-circle" width="150" alt="">
-                      </div>
-                     <div class="abt-sub-info">
-                        <h4>Gymnastics</h4>
-                        <p class="text-justify">
-                        Gymnastics is a type of sport that includes physical exercises requiring balance, strength, flexibility, agility, coordination, artistry and endurance. The movements involved in gymnastics contribute to the development of the arms, legs, shoulders, back, chest, and abdominal&nbsp;muscle&nbsp;groups.</p>
-                     </div>
-                     <div class="outs-agile-buttn mt-lg-3 mt-2">
-                        <a href="class">Learn more</a>
-                     </div>
-                  </div>
-               </div>
-
-               <div class="col-lg-4 col-md-4  w3layouts-abut-list text-center">
-               <div class="white-shadow" data-aos="zoom-in" data-aos-delay="900" data-aos-once="true" >
-                     <div class="abut-wls-gride-dance">
-                     <img src="files/Images/sa.png" class="rounded-circle" width="150" alt="">
-                     </div>
-                     <div class="abt-sub-info">
-                        <h4>Semi-Classical Dance</h4>
-                        <p class="text-justify">
-
-
-The art of semi classical dance is a very interesting topic. It’s a type of dance that has some similarities to classical but also incorporates elements from modern and folk dances. Semi-classical dance is a term that refers to an amalgamation of classical and contemporary styles.</p>
-                     </div>
-                     <div class="outs-agile-buttn mt-lg-3 mt-2">
-                        <a href="class">Learn more</a>
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </div>
-
-         <div class="slid-img">
-         <div class="agile-abt-info text-center">
-               <h2>Upcoming Events
-               </h2>
-            </div >
-            <ul id="flexiselDemo1">
-
-            <?php
-
-$sql = "select * from devents ORDER BY Id DESC LIMIT 5";
-
-$result = mysqli_query($connect,$sql); // fetch data from database
-
-  if(mysqli_num_rows($result) > 0)
-
-  {
-
-      while($data = mysqli_fetch_array($result))
-
-      {
-?>
-                  <li>
-                  <div class="agileinfo_port_grid">
-                  <a href="<?php echo $data['ImageUrl']; ?>" class="lsb-preview" data-lsb-group="header">
-                        <div class="agileit-folio_grid">
-                           <img src="<?php echo $data['ImageUrl']; ?>" class="img-thumbnail" class="img-fluid" />
-                        </div>
-                     </a>
-                  </div>
-               </li>
-<?php
-
-}}
-
-  else
-
-  {
-
-    echo" No data";
-
-  }?>
-
-
-
-            </ul>
-         </div><div class="text-center">
-         <div class="outs-agile-buttn mt-lg-3 mt-2">
-         <a href="https://forms.gle/j4pdq6c4mpSUvvoF6" target="_blank" >Click here to Register in our Events</a>
-                     </div></div>
-      </section>
-
-      <section>
-         <div class="container-fluid text-center">
-            <div class="row abt-inner-agile">
-               <div class="col-lg-6 col-md-6 two-abut-inner-right">
-               <div class="agile-abt-info text-center">
-               <h2>Latest achievements
-               </h2>
-            </div >
-               <div class="">
-
-<div class="position-relative">
-
-<div id="myCarouselw" class="carousel slide carousel-fade" data-ride="carousel">
-
-<!-- Indicators -->
-
-<ol class="carousel-indicators">
-
-<?php
-
-$sql = "select * from flowers ORDER BY Id DESC LIMIT 5";
-
-$result = mysqli_query($connect, $sql);
-
-$count = mysqli_num_rows($result);
-
-$i=0;
-
-foreach($result as $row)
-
-{
-
-$active='';
-
-if($i==0)
-
-{
-
-$active='active';
-
+require_once 'include/header.php';
+
+function rows($sql) {
+    global $connect;
+    $r = mysqli_query($connect, $sql);
+    return $r ? mysqli_fetch_all($r, MYSQLI_ASSOC) : [];
 }
-
-?>
-
-<li data-target="#myCarouselw" data-slide-to="<?=$i;?>" class="<?=$active;?>"></li>
-
-<?php $i++;}    ?>
-
-</ol>
-
-
-
-<!-- Wrapper for slides -->
-
-<div class="carousel-inner text-center">
-
-<?php
-
-$sql = "select * from flowers ORDER BY Id DESC LIMIT 5";
-
-$result = mysqli_query($connect, $sql);
-
-$count = mysqli_num_rows($result);
-
-$i=0;
-
-foreach($result as $row)
-
-{
-
-$active='';
-
-if($i==0)
-
-{
-
-$active='active';
-
+function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES); }
+function controls($id) {
+    foreach (['prev' => 'Previous', 'next' => 'Next'] as $k => $t)
+        echo "<a class='carousel-control-$k' href='#$id' role='button' data-slide='$k'><span class='carousel-control-$k-icon'></span><span class='sr-only'>$t</span></a>";
 }
-
+$form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
 ?>
-
-<div class="carousel-item <?=$active;?>">
-
-<img src="<?php echo $row['ImageUrl']; ?>" class="img-fluid" loading="lazy">
-
-<div class="carousel-caption  d-md-block">
-
-<h5><?php echo $row['Title']; ?></h3>
-
-</div>
-
-</div>
-
-<?php $i++; } ?>
-
-
-
-
-
-
-
-
-
-</div>
-
-
-
-<a class="carousel-control-prev" href="#myCarouselw" role="button" data-slide="prev">
-
-<span class="carousel-control-prev-icon" aria-hidden="true"></span>
-
-<span class="sr-only">Previous</span>
-
-</a>
-
-<a class="carousel-control-next" href="#myCarouselw" role="button" data-slide="next">
-
-<span class="carousel-control-next-icon" aria-hidden="true"></span>
-
-<span class="sr-only">Next</span>
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-               </div>
-               <div class="col-lg-6 col-md-6 two-abut-inner-right">
-               <div class="agile-abt-info text-center">
-               <h2>Youtube Event
-               </h2>
-            </div >
-               <div class="embed-responsive embed-responsive-16by9">
-       <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/0SvwQVk5XF4?si=fC9m_s5ocu9wJ7EL" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>               </div>
-            </div>
-         </div>
-      </section>
-      <!--//about -->
-      <!--slider-img-->
-
-
-
-
-      <section class="side-img py-lg-4 py-md-3 py-sm-3 py-3" data-aos="fade-right">
-         <div class="container py-lg-5 py-md-5 py-sm-4 py-3">
-
-            <div class="jst-must-info pt-lg-4 pt-md-3 pt-3">
-               <div class="stats-info row">
-                  <div class="col-lg-3 col-md-3 col-sm-6 col-6 stats-grid stats-grid-1">
-                     <div class="counter">450</div>
-                     <div class="stat-info py-lg-4 py-md-3 py-sm-3 py-3">
-                        <h4>Students Certified</h4>
-                     </div>
-                  </div>
-                  <div class="col-lg-3 col-md-3 col-sm-6 col-6 stats-grid stats-grid-2">
-                     <div class="counter">700</div>
-                     <div class="stat-info py-lg-4 py-md-3 py-sm-3 py-3">
-                        <h4>Students Offline
-</h4>
-                     </div>
-                  </div>
-                  <div class="col-lg-3 col-md-3 col-sm-6 col-6 stats-grid stats-grid-3">
-                     <div class="counter">8</div>
-                     <div class="stat-info py-lg-4 py-md-3 py-sm-3 py-3">
-                        <h4>Faculties&nbsp;
-</h4>
-                     </div>
-                  </div>
-                  <div class="col-lg-3 col-md-3 col-sm-6 col-6 stats-grid stats-grid-4">
-                     <div class="counter">18</div>
-                     <div class="stat-info py-lg-4 py-md-3 py-sm-3 py-3">
-                        <h4>Events</h4>
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </section>
-      <!--//images slider  -->
-      <!--service -->
-      <section class="service py-lg-4 py-md-3 py-sm-3 py-3" style="background:black" >
-         <div class="container py-lg-5 py-md-5 py-sm-4 py-3">
-            <h3 class="title text-left mb-lg-5 mb-md-4 mb-sm-4 mb-3">Opportunities</h3><p class="text-justify" style="color: wheat;">THE MIM Dance Academy is dedicated to all dancers of any style the formation is designed in such a way that you can find value in it regardless of your dance level.
-
-Our goal is to assist you in creating the best version of yourself and developing a strong identity as a dancer therefore, the information we share is adaptable to each individual. </p>
-            <div class="row service-both">
-               <div class="col-lg-5 wthree-left-img-ser" data-aos="zoom-out-right" data-aos-duration="3000">
-                  <img src="files/Images/bk.jpg" class="img-thumbnail" alt="Mim Dance Academy Sikkim">
-               </div>
-               <div class="col-lg-7 right-ser-list pt-lg-5 pt-md-4 pt-3">
-                  <div class="row service-agile-shadow mb-lg-5 mb-md-4 mb-3">
-                     <div class=" col-md-2 col-sm-3 col-3 ser-icon-left">
-                     <img src="files/Images/4.PNG"  class="rounded-circle" width="100">
-
-                     </div>
-                     <div class="col-md-10 col-sm-9 col-9 service-info-list-agile">
-
-                        <p style="color: wheat;"> Each will get a chance to participate in any kind of reality show local and National.</p>
-                     </div>
-                  </div>
-                  <div class="row service-agile-shadow mb-lg-5 mb-md-4 mb-3">
-                     <div class=" col-md-2 col-sm-3 col-3 ser-icon-left">
-                     <img src="files/Images/3.PNG" class="rounded-circle" width="100">
-                     </div>
-                     <div class="col-md-10 col-sm-9 col-9 service-info-list-agile">
-                     <p style="color: wheat;">
-                     Best students of music in motion will get a chance featured in music videos.</p>
-
-                     </div>
-                  </div>
-                  <div class="row service-agile-shadow mb-lg-5 mb-md-4 mb-3">
-                     <div class=" col-md-2 col-sm-3 col-3 ser-icon-left">
-                     <img src="files/Images/2.PNG" class="rounded-circle" width="100">
-                     </div>
-                     <div class="col-md-10 col-sm-9 col-9 service-info-list-agile">
-                     <p style="color: wheat;"> Chance to teach at schools as a part of the MIM company</p>
-</div>
-                  </div>
-                  <div class="row service-agile-shadow ">
-                     <div class=" col-md-2 col-sm-3 col-3 ser-icon-left">
-                     <img src="files/Images/1.PNG" class="rounded-circle" width="100">
-                     </div>
-                     <div class="col-md-10 col-sm-9 col-9 service-info-list-agile">
-                     <p style="color: wheat;"> Opportunity to get selected for the Music in Motion Company</p>
-
-</div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </section>
-      <!--//service -->
-
-<!-- NEW SECTION FOR STORE ITEMS -->
-<section class="py-lg-4 py-md-3 py-sm-3 py-3" style="background: #f8f9fa;">
-    <div class="container py-lg-5 py-md-5 py-sm-4 py-3">
-        <h3 class="title text-center mb-lg-5 mb-md-4 mb-3">Explore Our Initiatives</h3>
-
-        <div class="row">
-            <?php
-            // Fetch up to 3 items from the 'serv' table
-            if (isset($connect)) {
-                $sql_serv_items = "SELECT title, description, imageurl FROM serv ORDER BY Id DESC LIMIT 3";
-                $result_serv_items = mysqli_query($connect, $sql_serv_items);
-
-                if (mysqli_num_rows($result_serv_items) > 0) {
-                    while ($row_serv = mysqli_fetch_assoc($result_serv_items)) {
-                        ?>
-                        <div class="col-lg-4 col-md-6 mb-4">
-                            <div class="card h-100 shadow-sm">
-                                <img class="card-img-top p-3" src="<?php echo htmlspecialchars($row_serv['imageurl']); ?>" alt="<?php echo htmlspecialchars($row_serv['title']); ?> QR Code" style="height: 200px; object-fit: contain;">
-                                <div class="card-body text-center">
-                                    <h5 class="card-title text-success"><?php echo htmlspecialchars($row_serv['title']); ?></h5>
-                                    <p class="card-text text-muted"><?php echo htmlspecialchars(substr($row_serv['description'], 0, 100)); // Truncate description for homepage ?>...</p>
-                                </div>
-                            </div>
-                        </div>
-                        <?php
-                    }
-                } else {
-                    echo '<div class="col-12"><p class="text-center text-muted">No initiatives to display yet. Check back soon!</p></div>';
-                }
-            } else {
-                echo '<div class="col-12"><p class="text-danger text-center">Database connection error for initiatives.</p></div>';
-            }
-            ?>
-        </div>
-    </div>
-</section>
-<!-- END NEW SECTION FOR STORE ITEMS -->
-<!-- NEW SECTION FOR STORE PRODUCTS -->
-<section class="py-lg-4 py-md-3 py-sm-3 py-3" style="background: #ffffff;">
-    <div class="container py-lg-5 py-md-5 py-sm-4 py-3">
-        <h3 class="title text-center mb-lg-5 mb-md-4 mb-3">Our Latest Products</h3>
-
-        <div class="row">
-            <?php
-            // Fetch up to 3 products from the 'store' table
-            // Ensure $connect is established from include/db.php or similar
-            if (isset($connect)) {
-                $sql_store_items = "SELECT Id, ImageUrl, Title, Description, Price FROM store ORDER BY Id DESC LIMIT 4";
-                $result_store_items = mysqli_query($connect, $sql_store_items);
-
-                if (mysqli_num_rows($result_store_items) > 0) {
-                    while ($row_store = mysqli_fetch_assoc($result_store_items)) {
-                        ?>
-                        <div class="col-lg-3 col-md-3 mb-4">
-                            <div class="card h-100 shadow-sm product-card-home">
-                                <img class="card-img-top p-3" src="<?php echo htmlspecialchars($row_store['ImageUrl']); ?>" alt="<?php echo htmlspecialchars($row_store['Title']); ?>" style="height: 250px; object-fit: contain;">
-                                <div class="card-body text-center">
-                                    <h5 class="card-title product-title-home"><?php echo htmlspecialchars($row_store['Title']); ?></h5>
-                                    <p class="product-price-home">₹<?php echo htmlspecialchars(number_format($row_store['Price'], 2)); ?></p>
-                                    <a href="store#productModal<?php echo $row_store['Id']; ?>" class="btn btn-primary btn-sm mt-3 view-product-btn">View Product</a>
-                                </div>
-                            </div>
-                        </div>
-                        <?php
-                    }
-                } else {
-                    echo '<div class="col-12"><p class="text-center text-muted">No products available yet. Check back soon!</p></div>';
-                }
-            } else {
-                echo '<div class="col-12"><p class="text-danger text-center">Database connection error for products.</p></div>';
-            }
-            ?>
-        </div>
-    </div>
-</section>
-<!-- END NEW SECTION FOR STORE PRODUCTS -->
-
 <style>
-    /* Custom styles for the homepage store section */
-    .product-card-home {
-        border: none;
-        border-radius: 10px;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        background-color: #fff;
-    }
+.mx { background:#0f0f0f; color:#f4eee8; font-family:Montserrat,sans-serif; padding-top:75px; overflow:hidden; }
+.mx section { padding:64px 0; }
+.mx h2 { font-size:clamp(26px,4vw,40px); font-weight:800; color:#fff; text-align:center; margin-bottom:36px; }
+.mx h2::after { content:''; display:block; width:64px; height:5px; border-radius:5px; background:#ff7a00; margin:12px auto 0; }
+.mx p, .mx li { color:#d9d1ca; line-height:1.75; }
+.mx .alt { background:#181818; }
+.mx .box { height:100%; background:#1f1f1f; border-radius:20px; padding:24px; box-shadow:0 6px 18px rgba(0,0,0,.45); transition:transform .3s, box-shadow .3s; text-align:center; }
+.mx .box:hover { transform:translateY(-8px); box-shadow:0 18px 36px rgba(255,122,0,.28); }
+.mx .box h4, .mx .box h5 { color:#fff; font-weight:700; margin:16px 0 10px; }
+.mx .btn-m { position:relative; overflow:hidden; display:inline-block; background:#ff7a00; color:#111; font-weight:700; padding:12px 28px; border-radius:40px; box-shadow:0 6px 16px rgba(255,122,0,.35); transition:transform .2s; text-decoration:none; }
+.mx .btn-m:hover { transform:translateY(-3px); color:#111; }
+.mx .ripple { position:absolute; width:20px; height:20px; margin:-10px; border-radius:50%; background:rgba(255,255,255,.55); animation:rip .6s ease-out forwards; pointer-events:none; }
+@keyframes rip { to { transform:scale(14); opacity:0; } }
 
-    .product-card-home:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-    }
+.mx #myCarousel img { height:clamp(240px,48vw,640px); object-fit:cover; }
+.mx #myCarousel .carousel-caption { background:rgba(10,10,10,.6); border-radius:18px; padding:16px; }
+.mx .quick { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; padding:24px 12px; background:#ff7a00; }
+.mx .quick a { background:#111; color:#fff; }
+.mx .quick a:hover { color:#ff7a00; }
+.mx .round { width:130px; height:130px; object-fit:cover; border-radius:50%; border:4px solid #ff7a00; }
 
-    .product-card-home .card-img-top {
-        border-top-left-radius: 10px;
-        border-top-right-radius: 10px;
-        background-color: #f5f5f5; /* Light background for product images */
-    }
+.mx .strip { display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; padding:8px 4px 20px; }
+.mx .strip a { flex:0 0 min(300px,80%); scroll-snap-align:start; border-radius:18px; overflow:hidden; }
+.mx .strip img { width:100%; height:340px; object-fit:cover; transition:transform .5s; }
+.mx .strip a:hover img { transform:scale(1.08); }
 
-    .product-title-home {
-        font-weight: 600;
-        font-size: 1.2rem;
-        color: #343a40;
-        margin-bottom: 0.5rem;
-    }
-
-    .product-price-home {
-        font-size: 1.4rem;
-        font-weight: 700;
-        color: #7b68ee; /* Primary color from your store styles */
-        margin-top: 0.5rem;
-        margin-bottom: 1rem;
-    }
-
-    .view-product-btn {
-        background-color: #7b68ee; /* Primary color */
-        border-color: #7b68ee;
-        transition: background-color 0.3s ease, border-color 0.3s ease;
-    }
-
-    .view-product-btn:hover {
-        background-color: #5d48d0; /* Slightly darker purple on hover */
-        border-color: #5d48d0;
-    }
+.mx .num { font-size:52px; font-weight:800; color:#ff7a00; }
+.mx .shop img { width:100%; height:220px; object-fit:contain; background:#fff; border-radius:14px; padding:10px; }
+.mx .price { font-size:28px; font-weight:800; color:#ff7a00 !important; }
+.mx ul { list-style:none; padding:0; }
+.mx .js-hide { opacity:0; transform:translateY(40px); }
+.mx .reveal { transition:opacity .7s, transform .7s; }
+@media (prefers-reduced-motion:reduce) { .mx * { animation:none !important; transition:none !important; } }
 </style>
 
-      <section style="background-color: black;">
+<main class="mx">
+<div id="myCarousel" class="carousel slide carousel-fade" data-ride="carousel">
+  <div class="carousel-inner">
+  <?php foreach (rows("SELECT * FROM mainslider ORDER BY id DESC LIMIT 8") as $i => $r): ?>
+    <div class="carousel-item <?= $i ? '' : 'active' ?>">
+      <img class="d-block w-100" src="<?= e($r['ImageUrl']) ?>" alt="<?= e($r['Title']) ?>">
+      <div class="carousel-caption d-none d-md-block">
+        <h5><?= $r['Title'] ?></h5><p><?= $r['Description'] ?></p>
+        <a class="btn-m" href="<?= $form ?>" target="_blank">Register now</a>
+      </div>
+    </div>
+  <?php endforeach; ?>
+  </div>
+  <?php controls('myCarousel'); ?>
+</div>
 
+<div class="quick">
+  <a class="btn-m" href="tel:+918918212479"><i class="fas fa-phone"></i> Call 89182 12479</a>
+  <a class="btn-m" href="https://api.whatsapp.com/send?phone=918918212479"><i class="fab fa-whatsapp"></i> WhatsApp us</a>
+</div>
 
-    <div class="container">
-    <div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
-      <h3 class="title text-left clr mb-lg-5 mb-md-4 mb-sm-4 mb-3">Fee Structure</h3>
-     </div>
-      <div class="card-deck text-center">
-      <div class="card mb-4 box-shadow">
-          <div class="card-header">
-            <h4 class="my-0 font-weight-normal"> <strong>Monthly <br>All Style Dance Class</strong></h4>
-          </div>
-          <div class="card-body" style="background: #fb6509;">
-          <p class="card-title">₹ 2k Monthly <br>
-₹ 3k One Time Registration </p>
+<section><div class="container">
+  <h2 class="reveal">What makes MIM different?</h2>
+  <p class="text-center reveal">How many times a dance teacher has told you that you need to work on your basics like it's the magic button that will suddenly make you a better dancer?<br>The truth is that basic moves are overrated and most of the time they don't contribute to your growth as a dancer. Don't get us wrong, having a strong foundation as a dancer is extremely important, but most dance teachers only focus on the technical aspect of dancing, and very few are teaching the psychological element. We believe dancing is 70% mental and 30% physical. You can know all the moves and techniques in the world, but if your mindset is not right you don't stand a chance in the dance industry.<br><br><strong>That's why MIM Dance Academy is different: not only do we dive deep into the technical aspect of freestyle dancing, we also equip you with the mental toughness needed to make a name for yourself in the dance industry.</strong></p>
+  <div class="row mt-4">
+  <?php foreach ([
+    ['hip.PNG', 'All style dance training', "Hip-hop is one of today's most popular dance styles, using high energy, dynamic moves set to current music. A great way to start for those who just want to have fun."],
+    ['gym.PNG', 'Gymnastics', 'Exercises requiring balance, strength, flexibility, agility, coordination, artistry and endurance, developing the whole body.'],
+    ['sa.png', 'Semi-Classical Dance', 'An amalgamation of classical and contemporary styles, with elements from modern and folk dances.']
+  ] as [$img, $h, $p]): ?>
+    <div class="col-md-4 mb-4 reveal"><div class="box">
+      <img class="round" src="files/Images/<?= $img ?>" alt="<?= $h ?>"><h4><?= $h ?></h4><p><?= $p ?></p>
+      <a class="btn-m" href="class">Learn more</a>
+    </div></div>
+  <?php endforeach; ?>
+  </div>
+</div></section>
 
-          <ul class="list-unstyled mt-3 mb-4" style="color: white; font-weight: 500;">
-              <li>Saturday-Sunday</li>
-              <li>2 Days in a Week</li>
-              <li>8 Days in a Month</li>
+<section class="alt"><div class="container text-center">
+  <h2 class="reveal">Upcoming events</h2>
+  <div class="strip reveal">
+  <?php $events = rows("SELECT * FROM devents ORDER BY Id DESC LIMIT 5");
+  foreach ($events as $r): ?>
+    <a href="<?= e($r['ImageUrl']) ?>" class="lsb-preview" data-lsb-group="header"><img src="<?= e($r['ImageUrl']) ?>" alt="MIM event"></a>
+  <?php endforeach; if (!$events) echo '<p>No events yet.</p>'; ?>
+  </div>
+  <a class="btn-m" href="<?= $form ?>" target="_blank">Register for our events</a>
+</div></section>
 
+<section><div class="container"><div class="row">
+  <div class="col-lg-6 mb-4 reveal">
+    <h2>Latest achievements</h2>
+    <div id="myCarouselw" class="carousel slide carousel-fade" data-ride="carousel">
+      <div class="carousel-inner text-center">
+      <?php foreach (rows("SELECT * FROM flowers ORDER BY Id DESC LIMIT 5") as $i => $r): ?>
+        <div class="carousel-item <?= $i ? '' : 'active' ?>"><img class="img-fluid" src="<?= e($r['ImageUrl']) ?>" alt=""><h5 class="mt-3 text-white"><?= $r['Title'] ?></h5></div>
+      <?php endforeach; ?>
+      </div>
+      <?php controls('myCarouselw'); ?>
+    </div>
+  </div>
+  <div class="col-lg-6 reveal">
+    <h2>YouTube event</h2>
+    <div class="embed-responsive embed-responsive-16by9"><iframe class="embed-responsive-item" src="https://www.youtube.com/embed/0SvwQVk5XF4" title="YouTube video player" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  </div>
+</div></div></section>
 
+<section class="alt"><div class="container"><div class="row text-center">
+  <?php foreach ([450 => 'Students certified', 700 => 'Students offline', 8 => 'Faculties', 18 => 'Events'] as $n => $t): ?>
+    <div class="col-6 col-md-3 reveal"><div class="num" data-n="<?= $n ?>"><?= $n ?></div><p><?= $t ?></p></div>
+  <?php endforeach; ?>
+</div></div></section>
 
+<section><div class="container">
+  <h2 class="reveal">Opportunities</h2>
+  <p class="text-center reveal">The MIM Dance Academy is dedicated to all dancers of any style. The formation is designed so that you can find value in it regardless of your dance level. Our goal is to assist you in creating the best version of yourself and developing a strong identity as a dancer, so the information we share is adaptable to each individual.</p>
+  <div class="row mt-4">
+  <?php foreach ([4 => 'A chance to participate in local and national reality shows.', 3 => 'Best students get a chance to be featured in music videos.', 2 => 'A chance to teach at schools as a part of the MIM company.', 1 => 'The opportunity to be selected for the Music in Motion Company.'] as $n => $t): ?>
+    <div class="col-sm-6 col-lg-3 mb-4 reveal"><div class="box"><img class="round" src="files/Images/<?= $n ?>.PNG" alt=""><p class="mt-3"><?= $t ?></p></div></div>
+  <?php endforeach; ?>
+  </div>
+</div></section>
 
-            </ul>
-            <a  button type="button" class="btn btn-lg btn-block btn-outline-light" href="files/Images/all.PNG"> Download </a>
+<section class="alt"><div class="container">
+  <h2 class="reveal">Explore our initiatives</h2>
+  <div class="row shop justify-content-center">
+  <?php foreach (rows("SELECT title, description, imageurl FROM serv ORDER BY Id DESC LIMIT 3") as $r): ?>
+    <div class="col-md-4 mb-4 reveal"><div class="box"><img src="<?= e($r['imageurl']) ?>" alt="<?= e($r['title']) ?>"><h5><?= e($r['title']) ?></h5><p><?= e(mb_strimwidth($r['description'], 0, 103, '...')) ?></p></div></div>
+  <?php endforeach; ?>
+  </div>
+  <h2 class="reveal mt-4">Our latest products</h2>
+  <div class="row shop justify-content-center">
+  <?php foreach (rows("SELECT Id, ImageUrl, Title, Price FROM store ORDER BY Id DESC LIMIT 4") as $r): ?>
+    <div class="col-sm-6 col-lg-3 mb-4 reveal"><div class="box"><img src="<?= e($r['ImageUrl']) ?>" alt="<?= e($r['Title']) ?>"><h5><?= e($r['Title']) ?></h5><p class="price">₹<?= number_format((float)$r['Price'], 2) ?></p><a class="btn-m" href="store#productModal<?= (int)$r['Id'] ?>">View product</a></div></div>
+  <?php endforeach; ?>
+  </div>
+</div></section>
 
-         </div>
-        </div><div class="card mb-4 box-shadow">
-          <div class="card-header">
-            <h4 class="my-0 font-weight-normal"> <strong>Monthly <br>Classical Class</strong></h4>
-          </div>
-          <div class="card-body" style="background: #fb6509;">
-          <p class="card-title">₹ 1.5k Monthly <br>
-₹ 2.5k One Time Registration </p>
+<section><div class="container">
+  <h2 class="reveal">Fee structure</h2>
+  <div class="row">
+  <?php
+  $weekend = ['Saturday and Sunday', '2 days in a week', '8 days in a month'];
+  foreach ([
+    ['All Style Dance', '₹2k', '₹3k one time registration', $weekend, 'all.PNG'],
+    ['Classical', '₹1.5k', '₹2.5k one time registration', $weekend, 'all.PNG'],
+    ['Gymnastics', '₹2k', '₹3k one time registration', array_merge($weekend, ['Thu to Sun, 4 days a week: ₹3k monthly, 16 days a month']), 'gym.JPG'],
+    ['Customized', 'Flexible', 'All packages available', ['Monthly', 'Quarterly', 'Half yearly', 'Annually'], 'all.PNG']
+  ] as [$name, $fee, $reg, $list, $file]): ?>
+    <div class="col-sm-6 col-lg-3 mb-4 reveal"><div class="box d-flex flex-column">
+      <h4><?= $name ?></h4><p class="price mb-0"><?= $fee ?></p><p><?= $reg ?></p>
+      <ul><?php foreach ($list as $li) echo "<li>$li</li>"; ?></ul>
+      <a class="btn-m mt-auto" href="files/Images/<?= $file ?>">Download</a>
+    </div></div>
+  <?php endforeach; ?>
+  </div>
+</div></section>
 
-          <ul class="list-unstyled mt-3 mb-4" style="color: white; font-weight: 500;">
-              <li>Saturday-Sunday</li>
-              <li>2 Days in a Week</li>
-              <li>8 Days in a Month</li>
+<section class="alt"><div class="container text-center">
+  <h2 class="reveal">Schedule program</h2>
+  <img class="img-fluid rounded reveal" src="files/Images/rs.PNG" alt="Class schedule">
+</div></section>
 
+<section><div class="container">
+  <h2 class="reveal">What our dancers say</h2>
+  <div id="says" class="carousel slide reveal" data-ride="carousel">
+    <div class="carousel-inner text-center">
+    <?php foreach (rows("SELECT * FROM testimonial ORDER BY id DESC LIMIT 5") as $i => $r): ?>
+      <div class="carousel-item <?= $i ? '' : 'active' ?>"><div class="px-5">
+        <img class="round" src="<?= e($r['ImageUrl']) ?>" alt="">
+        <p class="mt-3"><?= $r['Message'] ?></p><h6 class="text-white"><?= $r['Name'] ?></h6><p><?= $r['Designation'] ?></p>
+      </div></div>
+    <?php endforeach; ?>
+    </div>
+    <?php controls('says'); ?>
+  </div>
+</div></section>
+</main>
 
-
-
-            </ul>
-            <a  button type="button" class="btn btn-lg btn-block btn-outline-light" href="files/Images/all.PNG"> Download </a>
-        </div>
-        </div>
-        <div class="card mb-4 box-shadow">
-          <div class="card-header">
-            <h4 class="my-0 font-weight-normal"> <strong>Monthly <br>Gymnastics Class</strong></h4>
-          </div>
-          <div class="card-body" style="background: #fb6509;">
-          <p class="card-title">₹2k Monthly <br>
-₹3k One Time Registration </p>
-
-          <ul class="list-unstyled mt-3 mb-4" style="color: white; font-weight: 500;">
-              <li>Saturday-Sunday</li>
-              <li>2 Days in a Week</li>
-              <li>8 Days in a Month</li>
-              <li>Thu-Sun 4 DAYS in a week (Monthly ₹ 3k) 16 days in a month</li>
-
-
-
-
-            </ul>
-            <a  button type="button" class="btn btn-lg btn-block btn-outline-light" href="files/Images/gym.JPG"> Download </a>
-        </div>
-        </div>
-        <div class="card mb-4 box-shadow">
-          <div class="card-header">
-            <h4 class="my-0 font-weight-normal"> <strong>Customized</strong></h4>
-          </div>
-          <div class="card-body" style="background: #fb6509;">
-
-
-          <ul class="list-unstyled mt-3 mb-4" style="color: white; font-weight: 500;">
-              <li>Monthly</li>
-              <li>Quarterly</li>
-              <li>Half Yearly</li>
-                <li>Annually </li>
-                <li>All Package Availabe </li>
-
-
-
-
-            </ul>
-            <a  button type="button" class="btn btn-lg btn-block btn-outline-light" href="files/Images/all.PNG"> Download </a>
-        </div>
-        </div>
-        </div>  </div>
-</section>
-
-      <!--schedual-->
-      <section class="schedule py-lg-4 py-md-3 py-sm-3 py-3">
-         <div class="container py-lg-5 py-md-5 py-sm-4 py-3 text-center" >
-            <h3 class="title text-right clr mb-lg-5 mb-md-4 mb-sm-4 mb-3">Schedule Program</h3>
-            <img src="files/Images/rs.PNG" class="img-thumbnail img-fluid" alt="Mim Dance Academy Sikkim">
-
-         </div>
-      </section>
-      <!--//schedual-->
-
-
-
-  <!--testimonial-->
-<section class="testimonial py-lg-4 py-md-3 py-sm-3 py-3">
-         <div class="container py-lg-5 py-md-5 py-sm-4 py-3">
-            <h3 class="title text-left mb-lg-5 mb-md-4 mb-sm-4 mb-3" style="color: white;">Our Dancers Says</h3>
-            <div id="carouselExampleControls" class="carousel slide" data-ride="carousel">
-               <div class="carousel-inner text-center" >
-
-               <ol class="carousel-indicators">
-
-<?php
-                  $sql="SELECT * FROM testimonial ORDER BY id DESC LIMIT 5";
-                  $result = mysqli_query($connect, $sql);
-  $count = mysqli_num_rows($result);
-  $i=0;
-  foreach($result as $row)
-   {
-    $active='';
-    if($i==0)
-     {
-       $active='active';
-     }
-?>
-
-    <li data-target="#myCarousel" data-slide-to="<?=$i;?>" class="<?=$active;?>"></li>
-
-<?php
- $i++;}
-?>
-
-    </ol>
-    <?php
-
-$sql="SELECT * FROM testimonial ORDER BY id DESC LIMIT 5";
-
-$result = mysqli_query($connect, $sql);
-
-$count = mysqli_num_rows($result);
-
-$i=0;
-
-foreach($result as $row)
-
-{
-
-$active='';
-
-if($i==0)
-
-{
-
-$active='active';
-
-}
-
-?>
-               <div class="carousel-item client-img <?=$active;?>">
-                     <img class="img-fluid" src="<?php echo $row['ImageUrl']; ?>" width="150px" alt="MIm Dance">
-                     <div class="client-matter py-lg-4 py-md-3 py-3">
-                        <p style="color: white;"><?php echo $row['Message']; ?></p>
-                        <h6 class="pt-lg-3 pt-2" style="color: white;"><?php echo $row['Name']; ?></h6>
-                        <p style="color: white;"><?php echo $row['Designation']; ?></p>
-                     </div>
-                  </div>  <?php $i++; } ?>
-
-               </div>
-             <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">
-               <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-               <span class="sr-only">Previous</span>
-               </a>
-               <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-slide="next">
-               <span class="carousel-control-next-icon" aria-hidden="true"></span>
-               <span class="sr-only">Next</span>
-               </a>
-            </div>
-         </div>
-      </section>
-      <!--//testimonial -->
-      <?php require_once 'include/footer.php';?>
+<script>
+(function () {
+  document.querySelectorAll('.mx .btn-m').forEach(function (b) {
+    b.addEventListener('pointerdown', function (ev) {
+      var s = document.createElement('span'), r = b.getBoundingClientRect();
+      s.className = 'ripple';
+      s.style.left = (ev.clientX - r.left) + 'px';
+      s.style.top = (ev.clientY - r.top) + 'px';
+      b.appendChild(s);
+      setTimeout(function () { s.remove(); }, 600);
+    });
+  });
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function count(el) {
+    var end = +el.dataset.n, t0 = null;
+    requestAnimationFrame(function step(t) {
+      t0 = t0 || t;
+      var p = Math.min((t - t0) / 1500, 1);
+      el.textContent = Math.round(end * p);
+      if (p < 1) requestAnimationFrame(step);
+    });
+  }
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (x) {
+      if (!x.isIntersecting) return;
+      x.target.classList.remove('js-hide');
+      x.target.querySelectorAll('[data-n]').forEach(count);
+      io.unobserve(x.target);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.mx .reveal').forEach(function (el) {
+    el.classList.add('js-hide');
+    io.observe(el);
+  });
+})();
+</script>
+<?php require_once 'include/footer.php'; ?>
