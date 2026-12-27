@@ -104,6 +104,19 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
 .mx .steps .box::before { content:counter(s); display:block; font-size:72px; font-weight:800; color:transparent; -webkit-text-stroke:2px #ffd23f; }
 .mx-wa { position:fixed; right:18px; bottom:18px; z-index:999; width:58px; height:58px; border-radius:20px; background:#25d366; color:#fff !important; display:flex; align-items:center; justify-content:center; font-size:30px; box-shadow:0 10px 24px rgba(0,0,0,.4); animation:bop 2s ease-in-out infinite; }
 @media (max-width:767px) { .mx .panels { flex-direction:column; height:auto; } .mx .panel, .mx .panel:hover { flex:none; height:360px; } .mx .panel p { font-size:13px; } }
+
+/* ---- Buttons ---- */
+.mx .btn-m { isolation:isolate; padding:14px 30px; border:2px solid rgba(255,255,255,.65); text-transform:uppercase; font-size:14px; letter-spacing:.6px; color:#160a02;
+  background:linear-gradient(110deg,#ffd23f,#ff7a00,#ff5a00,#ffb000,#ffd23f); background-size:300% 100%;
+  box-shadow:0 5px 0 #8a3500, 0 12px 26px rgba(255,122,0,.55); animation:flow 4s linear infinite; transition:transform .15s, box-shadow .15s; }
+.mx .btn-m::after { content:'➜'; display:inline-block; margin-left:10px; transition:transform .25s; }
+.mx .btn-m::before { content:''; position:absolute; top:0; bottom:0; left:-60%; width:40%; transform:skewX(-20deg); background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent); animation:shine 3s ease-in-out infinite; pointer-events:none; }
+@keyframes shine { 0%,55% { left:-60%; } 100% { left:140%; } }
+.mx .btn-m:hover, .mx .btn-m:focus-visible { color:#160a02; transform:translateY(-4px) scale(1.05); box-shadow:0 9px 0 #8a3500, 0 20px 40px rgba(255,160,0,.75); }
+.mx .btn-m:hover::after { transform:translateX(7px); }
+.mx .btn-m:active { transform:translateY(4px); box-shadow:0 1px 0 #8a3500, 0 6px 14px rgba(255,122,0,.5); }
+.mx .quick .btn-m { background:#140a28; color:#fff; border-color:#ffd23f; box-shadow:0 5px 0 #050209, 0 12px 26px rgba(0,0,0,.4); }
+.mx .quick .btn-m:hover { color:#ffd23f; }
 </style>
 
 <main class="mx">
