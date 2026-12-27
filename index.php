@@ -58,10 +58,6 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
   radial-gradient(circle at 20% 85%, #b85c00 0, transparent 30%), #100a22;
   animation:drift 16s ease-in-out infinite alternate; }
 @keyframes drift { 50% { transform:translate(6%,-5%) rotate(8deg) scale(1.1); } 100% { transform:translate(-6%,5%) rotate(-7deg); } }
-.mx-bg::before, .mx-bg::after { content:''; position:absolute; top:0; left:30%; width:16%; height:100%; transform-origin:top;
-  background:linear-gradient(rgba(255,200,80,.35), transparent 85%); clip-path:polygon(45% 0,55% 0,100% 100%,0 100%); animation:sweep 7s ease-in-out infinite alternate; }
-.mx-bg::after { left:58%; background:linear-gradient(rgba(60,220,255,.3), transparent 85%); animation-delay:-4s; }
-@keyframes sweep { from { transform:rotate(28deg); } to { transform:rotate(-28deg); } }
 .mx .alt { background:rgba(10,6,24,.45); }
 .mx .box { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
 .mx .row > .reveal:nth-child(odd) .box { border-radius:34px 10px; }
@@ -86,6 +82,28 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
 .mx .tape div { display:inline-block; animation:run 18s linear infinite; }
 @keyframes run { to { transform:translateX(-50%); } }
 .mx-spray { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:1000; }
+
+/* Spotlights: headline band and fees only */
+.mx .lit { position:relative; isolation:isolate; overflow:hidden; }
+.mx .lit::before, .mx .lit::after { content:''; position:absolute; z-index:-1; top:0; left:12%; width:22%; height:100%; transform-origin:top; pointer-events:none;
+  background:linear-gradient(rgba(255,200,80,.22), transparent 80%); clip-path:polygon(46% 0,54% 0,100% 100%,0 100%); animation:sweep 9s ease-in-out infinite alternate; }
+.mx .lit::after { left:66%; background:linear-gradient(rgba(60,220,255,.2), transparent 80%); animation-delay:-5s; }
+@keyframes sweep { from { transform:rotate(18deg); } to { transform:rotate(-18deg); } }
+
+.mx .panels { display:flex; gap:14px; height:440px; }
+.mx .panel { position:relative; flex:1; border-radius:28px; overflow:hidden; cursor:pointer; transition:flex .5s; background:linear-gradient(160deg,#6a1bd1,#24104a); }
+.mx .panel:nth-child(2) { background:linear-gradient(160deg,#ff7a00,#6b2a00); }
+.mx .panel:nth-child(3) { background:linear-gradient(160deg,#0090d9,#062a52); }
+.mx .panel:hover, .mx .panel:focus-within { flex:2.6; }
+.mx .panel img { position:absolute; top:28px; left:50%; transform:translateX(-50%); }
+.mx .panel div { position:absolute; left:0; right:0; bottom:0; padding:22px; background:linear-gradient(transparent,rgba(0,0,0,.75)); text-align:center; }
+.mx .panel h4 { color:#fff; font-weight:800; }
+.mx .panel p { color:#fff; font-size:14px; }
+.mx .steps { counter-reset:s; }
+.mx .steps .box { counter-increment:s; }
+.mx .steps .box::before { content:counter(s); display:block; font-size:72px; font-weight:800; color:transparent; -webkit-text-stroke:2px #ffd23f; }
+.mx-wa { position:fixed; right:18px; bottom:18px; z-index:999; width:58px; height:58px; border-radius:20px; background:#25d366; color:#fff !important; display:flex; align-items:center; justify-content:center; font-size:30px; box-shadow:0 10px 24px rgba(0,0,0,.4); animation:bop 2s ease-in-out infinite; }
+@media (max-width:767px) { .mx .panels { flex-direction:column; height:auto; } .mx .panel, .mx .panel:hover { flex:none; height:360px; } .mx .panel p { font-size:13px; } }
 </style>
 
 <main class="mx">
@@ -111,21 +129,22 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
   <a class="btn-m" href="https://api.whatsapp.com/send?phone=918918212479"><i class="fab fa-whatsapp"></i> WhatsApp us</a>
 </div>
 
-<div class="beat"><span>Dance</span><span>Learn</span><span>Grow</span><span>Together</span></div>
+<div class="lit"><div class="beat"><span>Dance</span><span>Learn</span><span>Grow</span><span>Together</span></div>
 <div class="eq" aria-hidden="true"><i style="animation-delay:-0.00s"></i><i style="animation-delay:-0.37s"></i><i style="animation-delay:-0.74s"></i><i style="animation-delay:-1.11s"></i><i style="animation-delay:-1.48s"></i><i style="animation-delay:-0.05s"></i><i style="animation-delay:-0.42s"></i><i style="animation-delay:-0.79s"></i><i style="animation-delay:-1.16s"></i><i style="animation-delay:-1.53s"></i><i style="animation-delay:-0.10s"></i><i style="animation-delay:-0.47s"></i><i style="animation-delay:-0.84s"></i><i style="animation-delay:-1.21s"></i><i style="animation-delay:-1.58s"></i><i style="animation-delay:-0.15s"></i><i style="animation-delay:-0.52s"></i><i style="animation-delay:-0.89s"></i><i style="animation-delay:-1.26s"></i><i style="animation-delay:-1.63s"></i><i style="animation-delay:-0.20s"></i><i style="animation-delay:-0.57s"></i><i style="animation-delay:-0.94s"></i><i style="animation-delay:-1.31s"></i></div>
+</div>
 <div class="tape" aria-hidden="true"><div><span>★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE ★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE ★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE </span><span>★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE ★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE ★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE </span></div></div>
 
 <section><div class="container">
   <h2 class="reveal">What makes MIM different?</h2>
   <p class="text-center reveal">How many times a dance teacher has told you that you need to work on your basics like it's the magic button that will suddenly make you a better dancer?<br>The truth is that basic moves are overrated and most of the time they don't contribute to your growth as a dancer. Don't get us wrong, having a strong foundation as a dancer is extremely important, but most dance teachers only focus on the technical aspect of dancing, and very few are teaching the psychological element. We believe dancing is 70% mental and 30% physical. You can know all the moves and techniques in the world, but if your mindset is not right you don't stand a chance in the dance industry.<br><br><strong>That's why MIM Dance Academy is different: not only do we dive deep into the technical aspect of freestyle dancing, we also equip you with the mental toughness needed to make a name for yourself in the dance industry.</strong></p>
-  <div class="row mt-4">
+  <div class="panels mt-4 reveal">
   <?php foreach ([
     ['hip.PNG', 'All style dance training', "Hip-hop is one of today's most popular dance styles, using high energy, dynamic moves set to current music. A great way to start for those who just want to have fun."],
     ['gym.PNG', 'Gymnastics', 'Exercises requiring balance, strength, flexibility, agility, coordination, artistry and endurance, developing the whole body.'],
     ['sa.png', 'Semi-Classical Dance', 'An amalgamation of classical and contemporary styles, with elements from modern and folk dances.']
   ] as [$img, $h, $p]): ?>
-    <div class="col-md-4 mb-4 reveal"><div class="box">
-      <img class="round" src="files/Images/<?= $img ?>" alt="<?= $h ?>"><h4><?= $h ?></h4><p><?= $p ?></p>
+    <div class="panel" tabindex="0">
+      <img class="round" src="files/Images/<?= $img ?>" alt="<?= $h ?>"><div><h4><?= $h ?></h4><p><?= $p ?></p>
       <a class="btn-m" href="class">Learn more</a>
     </div></div>
   <?php endforeach; ?>
@@ -192,7 +211,7 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
   </div>
 </div></section>
 
-<section><div class="container">
+<section class="lit"><div class="container">
   <h2 class="reveal">Fee structure</h2>
   <div class="row">
   <?php
@@ -209,6 +228,15 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
       <a class="btn-m mt-auto" href="files/Images/<?= $file ?>">Download</a>
     </div></div>
   <?php endforeach; ?>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <h2 class="reveal">Join in three steps</h2>
+  <div class="row steps">
+    <div class="col-md-4 mb-4 reveal"><div class="box"><h4>Register</h4><p>Fill in the online form.</p><a class="btn-m" href="<?= $form ?>" target="_blank">Register now</a></div></div>
+    <div class="col-md-4 mb-4 reveal"><div class="box"><h4>Choose your class</h4><p>All style, classical, gymnastics or a customized plan.</p><a class="btn-m" href="class">See classes</a></div></div>
+    <div class="col-md-4 mb-4 reveal"><div class="box"><h4>Start dancing</h4><p>Ask us about your first day and batch timing.</p><a class="btn-m" href="contact">Contact us</a></div></div>
   </div>
 </div></section>
 
@@ -231,6 +259,7 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
     <?php controls('says'); ?>
   </div>
 </div></section>
+<a class="mx-wa" href="https://api.whatsapp.com/send?phone=918918212479" aria-label="WhatsApp us"><i class="fab fa-whatsapp"></i></a>
 </main>
 
 <script>
