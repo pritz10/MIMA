@@ -26,3 +26,14 @@
 .mx .js-hide { opacity:0; transform:translateY(40px); }
 .mx .reveal { transition:opacity .7s,transform .7s; }
 @media (prefers-reduced-motion:reduce) { .mx *, .mim-modal * { animation:none !important; transition:none !important; } }
+/* About, Faculty, Contact */
+.mx .t-floor .box p a, .mx .box a.link { color:#ffa733; word-break:break-word; }
+.mx .story { background:rgba(255,255,255,.07); border-left:5px solid #ff7a00; border-radius:24px; padding:28px; }
+.mx .story a { color:#ffd23f; font-weight:700; }
+.mx .shot img { width:100%; height:420px; object-fit:cover; border-radius:24px; }
+.mx .social { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:16px; }
+.mx .social a { width:48px; height:48px; border-radius:16px; display:flex; align-items:center; justify-content:center; background:#ff7a00; color:#101010; font-size:19px; transition:transform .2s; }
+.mx .social a:hover { transform:translateY(-5px) rotate(-8deg); }
+.mx .icon { font-size:34px; color:#ff7a00; }
+.mx .map { display:block; width:100%; height:420px; border:0; }
+.mx .quote-img { width:130px; height:130px; }
