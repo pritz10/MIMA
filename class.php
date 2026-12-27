@@ -53,7 +53,7 @@ $details = [
 
 <section class="t-stage"><div class="container text-center">
   <h2 class="reveal">Schedule program</h2>
-  <img class="img-fluid rounded reveal" src="files/Images/routine.png" alt="Class routine">
+  <img class="img-fluid rounded reveal" src="files/Images/rs.png" alt="Class routine">
 </div></section>
 
 <section class="t-floor"><div class="container">
