@@ -10,21 +10,36 @@ $banners = [
   'summer'   => ['Summer Dance Camp', 'Beat summer boredom.', '#0096c7', '#ffb703', ['☀️','🍉','🎵','🪁']],
   'winter'   => ['Winter Dance Camp', 'Spend your winter break dancing.', '#023e8a', '#48cae4', ['❄️','⛄','🎶','🧣']],
 ];
-$key = basename($_SERVER['SCRIPT_NAME'], '.php');
-[$heading, $line, $c1, $c2, $icons] = $banners[$key] ?? $banners['class'];
-
-// Your own photo replaces the design: files/Images/banners/<page>.jpg
-$lights = ['class' => '1599739291060-4578e77dac5d', 'about' => '1766583459867-a1c6ee074e5a', 'faculty' => '1471877325906-aee7c2240b5f', 'contact' => '1765391024047-dd93686559a4', 'store' => '1774967550635-182fb37cf31f', 'bigdance' => '1761998535969-11ca31e89f78', 'summer' => '1657208431551-cbf415b8ef26', 'winter' => '1773769234826-65edeac80f99'];
-$stock = "https://images.unsplash.com/photo-" . ($lights[$key] ?? $lights['class']) . "?auto=format&fit=crop&w=1920&q=70";
-$photo = "files/Images/banners/$key.jpg";
-$bg = file_exists(__DIR__ . "/../$photo")
-  ? "linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.2)),url('$photo')"
-  : "linear-gradient(90deg,rgba(10,6,20,.75),rgba(10,6,20,.15)),url('$stock'),linear-gradient(120deg,$c1,$c2)";
+[$heading, $line, $c1, $c2, $icons] = $banners[basename($_SERVER['SCRIPT_NAME'], '.php')] ?? $banners['class'];
 ?>
-<div class="page-banner" style="background-image:<?= $bg ?>;background-position:center">
-  <div class="container" style="position:relative;text-shadow:0 2px 10px rgba(0,0,0,.45)">
+<style>
+/* Mobile first: text on top, bouncing items in a row below */
+.mx .page-banner { position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:center; align-items:stretch; min-height:320px; padding:36px 0 24px; }
+.mx .page-banner::before, .mx .page-banner::after { content:''; position:absolute; border-radius:50%; background:rgba(255,255,255,.18); animation:blob 5s ease-in-out infinite alternate; }
+.mx .page-banner::before { width:140px; height:140px; top:-30px; right:-30px; }
+.mx .page-banner::after { width:90px; height:90px; bottom:-20px; left:55%; animation-delay:-2.5s; }
+.mx .page-banner .container { position:relative; z-index:1; text-shadow:0 2px 10px rgba(0,0,0,.4); }
+.mx .page-banner .items { position:relative; z-index:1; display:flex; justify-content:space-around; align-items:flex-end; height:90px; margin-top:18px; }
+.mx .page-banner .items span { font-size:44px; line-height:1; transform-origin:bottom; animation:bounce 1.2s cubic-bezier(.4,0,.4,1) infinite; }
+.mx .page-banner .items span:nth-child(2) { animation-delay:.15s; }
+.mx .page-banner .items span:nth-child(3) { animation-delay:.3s; }
+.mx .page-banner .items span:nth-child(4) { animation-delay:.45s; }
+@keyframes bounce { 0%,100% { transform:translateY(0) scale(1.12,.88); } 50% { transform:translateY(-34px) scale(.95,1.05) rotate(10deg); } }
+@keyframes blob { to { transform:translate(-20px,24px) scale(1.2); } }
+@media (min-width:768px) {
+  .mx .page-banner { min-height:400px; }
+  .mx .page-banner .items { position:absolute; right:4%; bottom:70px; width:44%; height:160px; margin:0; }
+  .mx .page-banner .items span { font-size:clamp(52px,6vw,84px); }
+}
+@media (prefers-reduced-motion:reduce) { .mx .page-banner::before, .mx .page-banner::after, .mx .page-banner .items span { animation:none; } }
+</style>
+<div class="page-banner" style="background-image:linear-gradient(120deg,<?= $c1 ?>,<?= $c2 ?>)">
+  <div class="container">
     <h1><?= $heading ?></h1>
     <p><?= $line ?></p>
     <nav><a href="index">Home</a> / <?= htmlspecialchars($title) ?></nav>
+  </div>
+  <div class="items" aria-hidden="true">
+    <?php foreach ($icons as $icon): ?><span><?= $icon ?></span><?php endforeach; ?>
   </div>
 </div>
