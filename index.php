@@ -277,9 +277,9 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
   <?php
   $weekend = ['Saturday and Sunday', '2 days in a week', '8 days in a month'];
   foreach ([
-    ['All Style Dance', '₹2k', '₹3k one time registration', $weekend, 'all.PNG'],
-    ['Classical', '₹1.5k', '₹2.5k one time registration', $weekend, 'all.PNG'],
-    ['Gymnastics', '₹2k', '₹3k one time registration', array_merge($weekend, ['Thu to Sun, 4 days a week: ₹3k monthly, 16 days a month']), 'gym.JPG'],
+    ['All Style Dance', '₹2.5k', '₹4k one time registration', $weekend, 'all.PNG'],
+    ['Semi-Classical', '₹3.5k', '₹2.5k one time registration', $weekend, 'all.PNG'],
+    ['Gymnastics', '₹2.5k', '₹4k one time registration', array_merge($weekend, ['Thu to Sun, 4 days a week: ₹5k monthly, 16 days a month']), 'gym.JPG'],
     ['Customized', 'Flexible', 'All packages available', ['Monthly', 'Quarterly', 'Half yearly', 'Annually'], 'all.PNG']
   ] as [$name, $fee, $reg, $list, $file]): ?>
     <div class="col-sm-6 col-lg-3 mb-4 reveal"><div class="box d-flex flex-column">
