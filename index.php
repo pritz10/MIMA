@@ -125,7 +125,10 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
   background:linear-gradient(#35d6ff 2px,transparent 2px) 0 0/64px 64px, linear-gradient(90deg,#b47bff 2px,transparent 2px) 0 0/64px 64px; opacity:.45; animation:floor 2s linear infinite; }
 @keyframes floor { to { background-position:0 64px, 0 0; } }
 .mx .t-paper { background:radial-gradient(rgba(255,122,0,.22) 2px,transparent 2.5px) 0 0/22px 22px, #fff6e9; }
-.mx .t-brick { background:linear-gradient(90deg,#2a120d 3px,transparent 3px) 0 0/90px 80px, linear-gradient(90deg,#2a120d 3px,transparent 3px) 45px 40px/90px 80px, repeating-linear-gradient(#2a120d 0 3px,#6b2a1c 3px 40px); }
+.mx .t-brick { background:
+  radial-gradient(circle at 12% 18%,rgba(255,122,0,.35) 0 40px,transparent 90px), radial-gradient(circle at 88% 30%,rgba(53,214,255,.28) 0 50px,transparent 110px),
+  radial-gradient(circle at 72% 90%,rgba(255,210,63,.22) 0 40px,transparent 100px), radial-gradient(circle at 25% 85%,rgba(180,123,255,.28) 0 50px,transparent 110px),
+  radial-gradient(ellipse at 50% 0,#1d2a57,#080b18 70%); border-top:14px dotted #ffd23f; border-bottom:14px dotted #ffd23f; }
 .mx .t-vinyl { position:relative; overflow:hidden; background:#06292d; }
 .mx .t-vinyl::before { content:''; position:absolute; width:620px; height:620px; top:-260px; right:-240px; border-radius:50%; pointer-events:none;
   background:conic-gradient(transparent 0 20deg,rgba(255,255,255,.18) 40deg,transparent 60deg 200deg,rgba(255,255,255,.18) 220deg,transparent 240deg), radial-gradient(circle,#ff7a00 0 16%,transparent 16.5%), repeating-radial-gradient(circle,#050505 0 5px,#222 5px 7px); animation:spin 9s linear infinite; }
