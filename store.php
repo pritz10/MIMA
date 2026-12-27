@@ -7,7 +7,8 @@ $items = $r ? mysqli_fetch_all($r, MYSQLI_ASSOC) : [];
 function buy($p) { ?>
   <p class="price">₹<?= number_format((float)$p['Price'], 2) ?></p>
   <div class="sizes mb-3"><?php foreach (['XS','S','M','L','XL','XXL'] as $s) echo "<button type='button'>$s</button>"; ?></div>
-  <a class="btn-m order" data-item="<?= e($p['Title']) ?>" href="https://api.whatsapp.com/send?phone=918918212479" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Order</a>
+  <a class="btn-m order" data-item="<?= e($p['Title']) ?>" data-id="<?= (int)$p['Id'] ?>" data-price="<?= number_format((float)$p['Price'], 2) ?>" data-image="<?= e($p['ImageUrl']) ?>" href="https://api.whatsapp.com/send?phone=918918212479" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Order</a>
+  <small class="size-msg d-block text-warning mt-2" role="alert"></small>
 <?php } ?>
 <link rel="stylesheet" href="css/mim-theme.css?v=5">
 <main class="mx">
@@ -43,13 +44,34 @@ function buy($p) { ?>
 </div>
 <?php endforeach; ?>
 <script>
-/* Pick a size; the WhatsApp message then names the product and size */
+/* Pick a size, then Order sends the full details to WhatsApp */
 document.addEventListener('click', function (ev) {
-  var b = ev.target.closest('.sizes button');
-  if (!b) return;
-  var box = b.parentNode, link = box.parentNode.querySelector('.order');
-  box.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
-  link.href = 'https://api.whatsapp.com/send?phone=918918212479&text=' + encodeURIComponent('Hello, I would like to order ' + link.dataset.item + ', size ' + b.textContent);
+  var size = ev.target.closest('.sizes button');
+  if (size) {
+    size.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === size); });
+    size.parentNode.parentNode.querySelector('.size-msg').textContent = '';
+    return;
+  }
+  var link = ev.target.closest('.order');
+  if (!link) return;
+  var box = link.parentNode, picked = box.querySelector('.sizes button.on');
+  if (!picked) {
+    ev.preventDefault();
+    box.querySelector('.size-msg').textContent = 'Please choose a size first.';
+    return;
+  }
+  var d = link.dataset;
+  var message = [
+    'Hello MIM Dance Academy, I would like to order:',
+    '',
+    'Product: ' + d.item,
+    'Size: ' + picked.textContent,
+    'Price: ₹' + d.price,
+    'Photo: ' + new URL(d.image, location.href).href,
+    '',
+    'Product page: ' + location.origin + location.pathname + '#productModal' + d.id
+  ].join('\n');
+  link.href = 'https://api.whatsapp.com/send?phone=918918212479&text=' + encodeURIComponent(message);
 });
 /* Home page "View product" links open the matching pop-up */
 window.addEventListener('load', function () {
