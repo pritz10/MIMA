@@ -117,10 +117,38 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
 .mx .btn-m:active { transform:translateY(4px); box-shadow:0 1px 0 #8a3500, 0 6px 14px rgba(255,122,0,.5); }
 .mx .quick .btn-m { background:#140a28; color:#fff; border-color:#ffd23f; box-shadow:0 5px 0 #050209, 0 12px 26px rgba(0,0,0,.4); }
 .mx .quick .btn-m:hover { color:#ffd23f; }
+
+/* ---- A different backdrop for every section ---- */
+.mx { background:#0d0b14; }
+.mx .t-floor { background:#0b0720; padding-bottom:36px; }
+.mx .floor { position:absolute; z-index:-2; left:-50%; right:-50%; bottom:0; height:70%; transform:perspective(320px) rotateX(55deg); transform-origin:bottom;
+  background:linear-gradient(#35d6ff 2px,transparent 2px) 0 0/64px 64px, linear-gradient(90deg,#b47bff 2px,transparent 2px) 0 0/64px 64px; opacity:.45; animation:floor 2s linear infinite; }
+@keyframes floor { to { background-position:0 64px, 0 0; } }
+.mx .t-paper { background:radial-gradient(rgba(255,122,0,.22) 2px,transparent 2.5px) 0 0/22px 22px, #fff6e9; }
+.mx .t-brick { background:linear-gradient(90deg,#2a120d 3px,transparent 3px) 0 0/90px 80px, linear-gradient(90deg,#2a120d 3px,transparent 3px) 45px 40px/90px 80px, repeating-linear-gradient(#2a120d 0 3px,#6b2a1c 3px 40px); }
+.mx .t-vinyl { position:relative; overflow:hidden; background:#06292d; }
+.mx .t-vinyl::before { content:''; position:absolute; width:620px; height:620px; top:-260px; right:-240px; border-radius:50%; pointer-events:none;
+  background:conic-gradient(transparent 0 20deg,rgba(255,255,255,.18) 40deg,transparent 60deg 200deg,rgba(255,255,255,.18) 220deg,transparent 240deg), radial-gradient(circle,#ff7a00 0 16%,transparent 16.5%), repeating-radial-gradient(circle,#050505 0 5px,#222 5px 7px); animation:spin 9s linear infinite; }
+.mx .t-vinyl .container { position:relative; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.mx .t-orange { background:repeating-linear-gradient(-45deg,#ff7a00 0 28px,#ff8d1f 28px 56px); }
+.mx .t-orange .num, .mx .t-orange p { color:#140a02; font-weight:800; }
+.mx .t-purple { background:radial-gradient(rgba(255,210,63,.3) 3px,transparent 4px) 0 0/48px 48px, #2b0f57; }
+.mx .t-curtain { background:repeating-linear-gradient(90deg,#2a0505 0,#8c1c0f 40px,#2a0505 80px); }
+.mx .t-sun { background:repeating-conic-gradient(from 0deg at 50% 0,#ffd23f 0 8deg,#ffc400 8deg 16deg); }
+.mx .t-teal { background:radial-gradient(circle at 50% 0,#0b6b73,#04181c 70%); }
+.mx .t-paper p, .mx .t-paper li { color:#3b2a1d; }
+.mx .t-paper .box { background:#fff; border:2px solid #140a02; box-shadow:8px 8px 0 #ff7a00; }
+.mx .t-paper .box h4, .mx .t-paper .box h5 { color:#140a02; }
+.mx .t-paper .panel p { color:#fff; }
+.mx .t-paper h2, .mx .t-sun h2 { background:none; color:#140a02; animation:none; text-shadow:3px 3px 0 #fff; }
+.mx .t-sun .box { background:#140a28; }
+.mx .t-curtain .box { background:rgba(10,4,4,.82); }
+.mx-note { position:fixed; bottom:-40px; z-index:998; pointer-events:none; font-size:26px; animation:rise 9s linear forwards; }
+@keyframes rise { 10% { opacity:.9; } 100% { transform:translate(60px,-105vh) rotate(40deg); opacity:0; } }
 </style>
 
 <main class="mx">
-<div class="mx-bg" aria-hidden="true"></div>
 <canvas class="mx-spray" aria-hidden="true"></canvas>
 <div id="myCarousel" class="carousel slide carousel-fade" data-ride="carousel">
   <div class="carousel-inner">
@@ -142,12 +170,12 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
   <a class="btn-m" href="https://api.whatsapp.com/send?phone=918918212479"><i class="fab fa-whatsapp"></i> WhatsApp us</a>
 </div>
 
-<div class="lit"><div class="beat"><span>Dance</span><span>Learn</span><span>Grow</span><span>Together</span></div>
+<div class="lit t-floor"><div class="floor" aria-hidden="true"></div><div class="beat"><span>Dance</span><span>Learn</span><span>Grow</span><span>Together</span></div>
 <div class="eq" aria-hidden="true"><i style="animation-delay:-0.00s"></i><i style="animation-delay:-0.37s"></i><i style="animation-delay:-0.74s"></i><i style="animation-delay:-1.11s"></i><i style="animation-delay:-1.48s"></i><i style="animation-delay:-0.05s"></i><i style="animation-delay:-0.42s"></i><i style="animation-delay:-0.79s"></i><i style="animation-delay:-1.16s"></i><i style="animation-delay:-1.53s"></i><i style="animation-delay:-0.10s"></i><i style="animation-delay:-0.47s"></i><i style="animation-delay:-0.84s"></i><i style="animation-delay:-1.21s"></i><i style="animation-delay:-1.58s"></i><i style="animation-delay:-0.15s"></i><i style="animation-delay:-0.52s"></i><i style="animation-delay:-0.89s"></i><i style="animation-delay:-1.26s"></i><i style="animation-delay:-1.63s"></i><i style="animation-delay:-0.20s"></i><i style="animation-delay:-0.57s"></i><i style="animation-delay:-0.94s"></i><i style="animation-delay:-1.31s"></i></div>
 </div>
 <div class="tape" aria-hidden="true"><div><span>★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE ★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE ★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE </span><span>★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE ★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE ★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE </span></div></div>
 
-<section><div class="container">
+<section class="t-paper"><div class="container">
   <h2 class="reveal">What makes MIM different?</h2>
   <p class="text-center reveal">How many times a dance teacher has told you that you need to work on your basics like it's the magic button that will suddenly make you a better dancer?<br>The truth is that basic moves are overrated and most of the time they don't contribute to your growth as a dancer. Don't get us wrong, having a strong foundation as a dancer is extremely important, but most dance teachers only focus on the technical aspect of dancing, and very few are teaching the psychological element. We believe dancing is 70% mental and 30% physical. You can know all the moves and techniques in the world, but if your mindset is not right you don't stand a chance in the dance industry.<br><br><strong>That's why MIM Dance Academy is different: not only do we dive deep into the technical aspect of freestyle dancing, we also equip you with the mental toughness needed to make a name for yourself in the dance industry.</strong></p>
   <div class="panels mt-4 reveal">
@@ -164,7 +192,7 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
   </div>
 </div></section>
 
-<section class="alt"><div class="container text-center">
+<section class="t-brick alt"><div class="container text-center">
   <h2 class="reveal">Upcoming events</h2>
   <div class="strip reveal">
   <?php $events = rows("SELECT * FROM devents ORDER BY Id DESC LIMIT 5");
@@ -175,7 +203,7 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
   <a class="btn-m" href="<?= $form ?>" target="_blank">Register for our events</a>
 </div></section>
 
-<section><div class="container"><div class="row">
+<section class="t-vinyl"><div class="container"><div class="row">
   <div class="col-lg-6 mb-4 reveal">
     <h2>Latest achievements</h2>
     <div id="myCarouselw" class="carousel slide carousel-fade" data-ride="carousel">
@@ -193,13 +221,13 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
   </div>
 </div></div></section>
 
-<section class="alt"><div class="container"><div class="row text-center">
+<section class="t-orange alt"><div class="container"><div class="row text-center">
   <?php foreach ([450 => 'Students certified', 700 => 'Students offline', 8 => 'Faculties', 18 => 'Events'] as $n => $t): ?>
     <div class="col-6 col-md-3 reveal"><div class="num" data-n="<?= $n ?>"><?= $n ?></div><p><?= $t ?></p></div>
   <?php endforeach; ?>
 </div></div></section>
 
-<section><div class="container">
+<section class="t-purple"><div class="container">
   <h2 class="reveal">Opportunities</h2>
   <p class="text-center reveal">The MIM Dance Academy is dedicated to all dancers of any style. The formation is designed so that you can find value in it regardless of your dance level. Our goal is to assist you in creating the best version of yourself and developing a strong identity as a dancer, so the information we share is adaptable to each individual.</p>
   <div class="row mt-4">
@@ -209,7 +237,7 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
   </div>
 </div></section>
 
-<section class="alt"><div class="container">
+<section class="t-paper alt"><div class="container">
   <h2 class="reveal">Explore our initiatives</h2>
   <div class="row shop justify-content-center">
   <?php foreach (rows("SELECT title, description, imageurl FROM serv ORDER BY Id DESC LIMIT 3") as $r): ?>
@@ -224,7 +252,7 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
   </div>
 </div></section>
 
-<section class="lit"><div class="container">
+<section class="t-curtain lit"><div class="container">
   <h2 class="reveal">Fee structure</h2>
   <div class="row">
   <?php
@@ -244,7 +272,7 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
   </div>
 </div></section>
 
-<section><div class="container">
+<section class="t-sun"><div class="container">
   <h2 class="reveal">Join in three steps</h2>
   <div class="row steps">
     <div class="col-md-4 mb-4 reveal"><div class="box"><h4>Register</h4><p>Fill in the online form.</p><a class="btn-m" href="<?= $form ?>" target="_blank">Register now</a></div></div>
@@ -253,12 +281,12 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
   </div>
 </div></section>
 
-<section class="alt"><div class="container text-center">
+<section class="t-teal alt"><div class="container text-center">
   <h2 class="reveal">Schedule program</h2>
   <img class="img-fluid rounded reveal" src="files/Images/rs.PNG" alt="Class schedule">
 </div></section>
 
-<section><div class="container">
+<section class="t-vinyl"><div class="container">
   <h2 class="reveal">What our dancers say</h2>
   <div id="says" class="carousel slide reveal" data-ride="carousel">
     <div class="carousel-inner text-center">
@@ -335,5 +363,18 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
     if (on) requestAnimationFrame(draw);
   }
 })();
+</script>
+<script>
+/* Music notes floating up */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () {
+  if (document.hidden) return;
+  var n = document.createElement('span');
+  n.className = 'mx-note'; n.setAttribute('aria-hidden', 'true');
+  n.textContent = Math.random() < .5 ? '♪' : '♫';
+  n.style.left = Math.random() * 92 + 'vw';
+  n.style.color = ['#ffd23f', '#ff7a00', '#35d6ff', '#b47bff'][Math.floor(Math.random() * 4)];
+  document.body.appendChild(n);
+  setTimeout(function () { n.remove(); }, 9000);
+}, 1400);
 </script>
 <?php require_once 'include/footer.php'; ?>
