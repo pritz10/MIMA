@@ -1,308 +1,66 @@
 <?php
 $title = "About Us";
-require_once 'include/header.php'; ?>
+require_once 'include/header.php';
+function rows($sql) { global $connect; $r = mysqli_query($connect, $sql); return $r ? mysqli_fetch_all($r, MYSQLI_ASSOC) : []; }
+function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES); }
+function controls($id) {
+  foreach (['prev' => 'Previous', 'next' => 'Next'] as $k => $t)
+    echo "<a class='carousel-control-$k' href='#$id' role='button' data-slide='$k'><span class='carousel-control-$k-icon'></span><span class='sr-only'>$t</span></a>";
+}
+?>
+<link rel="stylesheet" href="css/mim-theme.css?v=3">
+<main class="mx">
+<?php require 'include/banner.php'; ?>
 
-      <div class="inner_page-banner">
+<section class="t-floor"><div class="container"><div class="row">
+  <div class="col-lg-6 mb-4 reveal">
+    <div id="glimpses" class="carousel slide carousel-fade shot" data-ride="carousel">
+      <div class="carousel-inner text-center">
+      <?php foreach (rows("SELECT * FROM flowers ORDER BY Id DESC LIMIT 30") as $i => $r): ?>
+        <div class="carousel-item <?= $i ? '' : 'active' ?>"><img src="<?= e($r['ImageUrl']) ?>" alt="" loading="lazy"><h5 class="mt-3 text-white"><?= $r['Title'] ?></h5></div>
+      <?php endforeach; ?>
       </div>
-      <!--//banner -->
-      <!-- short -->
-      <div class="using-border py-3">
-         <div class="inner_breadcrumb  ml-4">
-            <ul class="short_ls">
-               <li style="color:blanchedalmond">
-                  <a href="index">Home</a>
-                  <span>/</span>
-               </li>
-               <li style="color:blanchedalmond">About</li>
-            </ul>
-         </div>
-      </div>
-      <!-- //short-->
-      <!--about-->
-      <section class="about-inner py-lg-4 py-md-3 py-sm-3 py-3">
-         <div class="container py-lg-5 py-md-4 py-sm-4 py-3">
-            <h3 class="title text-center mb-lg-5 mb-md-4 mb-sm-4 mb-3">About Us</h3>
-            <div class="row abt-inner-agile pb-lg-3 pb-3">
-               <div class="col-lg-6 col-md-6 abut-inner-right">
-                  <h4>Choose A Best For You <br>Which Is You Like</h4>
-                  <div class="">
-
-<div class="position-relative">
-
-<div id="myCarouselw" class="carousel slide carousel-fade" data-ride="carousel">
-
-<!-- Indicators -->
-
-<ol class="carousel-indicators">
-
-<?php
-
-$sql = "select * from flowers ORDER BY Id DESC LIMIT 5";  
-
-$result = mysqli_query($connect, $sql); 
-
-$count = mysqli_num_rows($result);  
-
-$i=0;
-
-foreach($result as $row)
-
-{
-
-$active='';
-
-if($i==0)
-
-{
-
-$active='active';
-
-}
-
-?>
-
-<li data-target="#myCarouselw" data-slide-to="<?=$i;?>" class="<?=$active;?>"></li>
-
-<?php $i++;}    ?>
-
-</ol>
-
-
-
-<!-- Wrapper for slides -->
-
-<div class="carousel-inner text-center">
-
-<?php
-
-$sql = "select * from flowers ORDER BY Id DESC LIMIT 30";  
-
-$result = mysqli_query($connect, $sql); 
-
-$count = mysqli_num_rows($result);  
-
-$i=0;
-
-foreach($result as $row)
-
-{
-
-$active='';
-
-if($i==0)
-
-{
-
-$active='active';
-
-}
-
-?>
-
-<div class="carousel-item <?=$active;?>">
-
-<img src="<?php echo $row['ImageUrl']; ?>" class="img-fluid" loading="lazy">
-<a href="about_sicb" class="read">Some Glimpses of MIM Dance Academy</a>
-
-<div class="carousel-caption  d-md-block">
-
-<h5><?php echo $row['Title']; ?></h3>
-
-</div>   
-
-</div>
-
-<?php $i++; } ?>
-
-
-
-
-
-
-
-
-
-</div>
-
-
-
-<a class="carousel-control-prev" href="#myCarouselw" role="button" data-slide="prev">
-
-<span class="carousel-control-prev-icon" aria-hidden="true"></span>
-
-<span class="sr-only">Previous</span>
-
-</a>
-
-<a class="carousel-control-next" href="#myCarouselw" role="button" data-slide="next">
-
-<span class="carousel-control-next-icon" aria-hidden="true"></span>
-
-<span class="sr-only">Next</span>
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-             
-               </div>
-               <div class="col-lg-6 col-md-6 abut-inner-left">
-               <p class="text-justify">                  Music-In-Motion (MIM) Dance Academy was founded in the year 2014 and was registered in Tadong, Gangtok, East Sikkim (Regd as Book No-IV, Volume No-12 and Serial No-336-IV/12/336), later relocated  Mg Marg - New Market Below karma Salon Gangtok, East Sikkim.
-<strong><a href="">Mr Pravesh Tamang</a></strong>, a well-trained and versatile artist is the Founder of the Academy and <strong> <a href="">Miss. Durga Subba</a></strong> , a talented dancer and choreographer is the Co-founder. Other faculties of the Academy are; Sagar Sarkar (Dance Teacher) Maya Sonar (Dance Teacher) & Bishal Chettri ( Gymnastics Trainer)
-<br>MIM Academy has been actively supporting the artists till today and has also represented the state in various “Cultural Events” and has actively participated in social fund-raising programs. The Academy has conducted workshops all over Sikkim with academy artists, at state as well as national levels and has given opportunities for the youths to showcase their inner talents. The academy has never backed when it comes to supporting the youths or events of social importance and has represented the state highlighting the rich cultural and traditional aspects of our society.
-<br><br>
-The vision of the academy has been to offer platforms to aspiring and deserving local artists and to brush their talent to keep them growing to reach their full potential and help them live their dreams. In the initial phase itself, the academy has bagged numerous achievements under its belt and the founder believes that “the academy will aspire to grow and showcase our talents at the national & international level in future”.</p>
-               </div>
-            </div>
-                 
-            <div class="row agile-info-grid pt-lg-4 pt-md-4 pt-3">
-            <div class="col-lg-4 col-md-4 w3layouts-abut-list text-center">
-               <div class="white-shadow" data-aos="zoom-in" data-aos-delay="700" data-aos-once="true" >
-                     <div class="abut-wls-gride-dance">
-                     <img src="files/Images/hip.PNG"  class="rounded-circle" width="150" alt="">
-                     </div>
-                     <div class="abt-sub-info">
-                        <h4>All style dance training</h4>
-                        <p class="text-justify">                        Hip-hop dance is one of the most popular styles of dance today—using high energy, dynamic moves set to today’s current music. Hip-hop dancing is a great way to get started in dance for those who just want to have fun.</p>
-                     </div>
-                     <div class="outs-agile-buttn mt-lg-3 mt-2">
-                        <a href="class">Learn more</a>
-                     </div>
-                  </div>
-               </div>   
-            <div class="col-lg-4 col-md-4 w3layouts-abut-list text-center">
-                  <div class="white-shadow" data-aos="zoom-in" data-aos-delay="500" data-aos-once="true" >
-                     <div class="abut-wls-gride-dance">
-                        <img src="files/Images/gym.PNG"  class="rounded-circle" width="150" alt="">
-                      </div>
-                     <div class="abt-sub-info">
-                        <h4>Gymnastics</h4>
-                        <p class="text-justify">                        Gymnastics is a type of sport that includes physical exercises requiring balance, strength, flexibility, agility, coordination, artistry and endurance. The movements involved in gymnastics contribute to the development of the arms, legs, shoulders, back, chest, and abdominal muscle groups.</p>
-                     </div>
-                     <div class="outs-agile-buttn mt-lg-3 mt-2">
-                        <a href="class">Learn more</a>
-                     </div>
-                  </div>
-               </div>
-              
-               <div class="col-lg-4 col-md-4  w3layouts-abut-list text-center">
-               <div class="white-shadow" data-aos="zoom-in" data-aos-delay="900" data-aos-once="true" >
-                     <div class="abut-wls-gride-dance">
-                     <img src="files/Images/sa.png" class="rounded-circle" width="150" alt="">
-                     </div>
-                     <div class="abt-sub-info">
-                        <h4>Semi-Classical Dance</h4>
-                        <p class="text-justify">                        
-
-The art of semi classical dance is a very interesting topic. It’s a type of dance that has some similarities to classical but also incorporates elements from modern and folk dances. Semi-classical dance is a term that refers to an amalgamation of classical and contemporary styles.</p>
-                     </div>
-                     <div class="outs-agile-buttn mt-lg-3 mt-2">
-                        <a href="class">Learn more</a>
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </section>
-      <!--//about<script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
-<div class="elfsight-app-ec3bb8c4-4422-454b-bf1a-777aff28e488" data-elfsight-app-lazy></div>
-      about-two-->
-      <section>
-         <div class="container-fluid text-center">
-            <div class="row abt-inner-agile">
-               <div class="col-lg-6 col-md-6 two-abut-inner-right pr-0">
-                  <div class="wls-sub-hedder-right text-left ">
-                     <h4>Dance For The Satisfaction Of Your Soul</h4>            </div>
-               </div>
-               <div class="col-lg-6 col-md-6 abut-inner-in p-0">
-               <div class="embed-responsive embed-responsive-16by9">
-    <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/PpNRfTO5-y8?si=yKMNGa5KOgP-gFGa" title="YouTube video player" referrerpolicy="no-referrer-when-downgrade" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-
-</div>               </div>
-            </div>
-         </div>
-      </section>
-      <!--//about-two-->
-      <!--testimonial-->
-
-       <!--testimonial-->
-<section class="testimonial py-lg-4 py-md-3 py-sm-3 py-3">
-         <div class="container py-lg-5 py-md-5 py-sm-4 py-3">
-            <h3 class="title text-left mb-lg-5 mb-md-4 mb-sm-4 mb-3" style="color: white;">Our Dancers Says</h3>
-            <div id="carouselExampleControls" class="carousel slide" data-ride="carousel">
-               <div class="carousel-inner text-center" >
-              
-               <ol class="carousel-indicators">
-
-<?php
-                  $sql="SELECT * FROM testimonial ORDER BY id DESC LIMIT 5";
-                  $result = mysqli_query($connect, $sql); 
-  $count = mysqli_num_rows($result);  
-  $i=0;
-  foreach($result as $row)
-   {
-    $active='';
-    if($i==0)
-     {
-       $active='active';
-     }
-?>
-
-    <li data-target="#myCarousel" data-slide-to="<?=$i;?>" class="<?=$active;?>"></li>
-
-<?php 
- $i++;}
-?>
-
-    </ol>
-    <?php
-
-$sql="SELECT * FROM testimonial ORDER BY id DESC LIMIT 5";
-
-$result = mysqli_query($connect, $sql); 
-
-$count = mysqli_num_rows($result);  
-
-$i=0;
-
-foreach($result as $row)
-
-{
-
-$active='';
-
-if($i==0)
-
-{
-
-$active='active';
-
-}
-
-?>  
-               <div class="carousel-item client-img <?=$active;?>">
-                     <img class="img-fluid" src="<?php echo $row['ImageUrl']; ?>" width="150px" alt="MIm Dance">
-                     <div class="client-matter py-lg-4 py-md-3 py-3">
-                        <p style="color: white;"><?php echo $row['Message']; ?></p>
-                        <h6 class="pt-lg-3 pt-2" style="color: white;"><?php echo $row['Name']; ?></h6>
-                        <p style="color: white;"><?php echo $row['Designation']; ?></p>
-                     </div>
-                  </div>  <?php $i++; } ?>           
-                   
-               </div>
-             <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">
-               <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-               <span class="sr-only">Previous</span>
-               </a>
-               <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-slide="next">
-               <span class="carousel-control-next-icon" aria-hidden="true"></span>
-               <span class="sr-only">Next</span>
-               </a>
-            </div>
-         </div>
-      </section>
-      <!--//testimonial -->
-      <?php require_once 'include/footer.php';?>
+      <?php controls('glimpses'); ?>
+    </div>
+    <p class="text-center mt-3"><a class="btn-m" href="gallery">Glimpses of MIM Dance Academy</a></p>
+  </div>
+  <div class="col-lg-6 reveal"><div class="story">
+    <p>Music-In-Motion (MIM) Dance Academy was founded in 2014 and registered in Tadong, Gangtok, East Sikkim (Regd as Book No-IV, Volume No-12 and Serial No-336-IV/12/336), later relocating to MG Marg, New Market, below Karma Salon, Gangtok, East Sikkim.</p>
+    <p><a href="founders">Mr Pravesh Tamang</a>, a well-trained and versatile artist, is the Founder of the Academy and <a href="founders">Miss Durga Subba</a>, a talented dancer and choreographer, is the Co-founder. Other faculty are Sagar Sarkar (Dance Teacher), Maya Sonar (Dance Teacher) and Bishal Chettri (Gymnastics Trainer).</p>
+    <p>MIM Academy has been actively supporting artists, has represented the state in various cultural events and has taken part in social fund-raising programs. It has conducted workshops all over Sikkim and at national level, giving youths opportunities to showcase their talents. The academy has never held back in supporting the youths or events of social importance, highlighting the rich cultural and traditional aspects of our society.</p>
+    <p class="mb-0">Our vision is to offer platforms to aspiring and deserving local artists and to brush their talent so they reach their full potential and live their dreams. The academy has bagged numerous achievements, and the founder believes that “the academy will aspire to grow and showcase our talents at the national &amp; international level in future”.</p>
+  </div></div>
+</div></div></section>
+
+<section class="t-purple"><div class="container">
+  <h2 class="reveal">Choose what you love</h2>
+  <div class="row">
+  <?php foreach ([
+    ['hip.PNG', 'All style dance training', 'High energy, dynamic moves set to today’s music. A great way to start for those who just want to have fun.'],
+    ['gym.PNG', 'Gymnastics', 'Balance, strength, flexibility, agility, coordination, artistry and endurance.'],
+    ['sa.png', 'Semi-Classical Dance', 'An amalgamation of classical and contemporary styles, with elements of folk dance.']
+  ] as [$img, $h, $p]): ?>
+    <div class="col-md-4 mb-4 reveal"><div class="box"><img class="round" src="files/Images/<?= $img ?>" alt="<?= $h ?>"><h4><?= $h ?></h4><p><?= $p ?></p><a class="btn-m" href="class">Learn more</a></div></div>
+  <?php endforeach; ?>
+  </div>
+</div></section>
+
+<section class="t-stage"><div class="container">
+  <h2 class="reveal">Dance for the satisfaction of your soul</h2>
+  <div class="embed-responsive embed-responsive-16by9 reveal"><iframe class="embed-responsive-item" src="https://www.youtube.com/embed/PpNRfTO5-y8?si=yKMNGa5KOgP-gFGa" title="YouTube video player" referrerpolicy="no-referrer-when-downgrade" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+</div></section>
+
+<section class="t-floor"><div class="container">
+  <h2 class="reveal">What our dancers say</h2>
+  <div id="says" class="carousel slide" data-ride="carousel">
+    <div class="carousel-inner text-center">
+    <?php foreach (rows("SELECT * FROM testimonial ORDER BY id DESC LIMIT 5") as $i => $r): ?>
+      <div class="carousel-item <?= $i ? '' : 'active' ?>"><div class="px-5"><img class="round quote-img" src="<?= e($r['ImageUrl']) ?>" alt=""><p class="mt-3"><?= $r['Message'] ?></p><h6 class="text-white"><?= $r['Name'] ?></h6><p><?= $r['Designation'] ?></p></div></div>
+    <?php endforeach; ?>
+    </div>
+    <?php controls('says'); ?>
+  </div>
+</div></section>
+</main>
+<script src="js/mim-theme.js"></script>
+<?php require_once 'include/footer.php'; ?>

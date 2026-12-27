@@ -26,9 +26,9 @@ $details = [
              ['Saturday: 4:30 pm to 5:40 pm', 'Sunday: 11:00 am to 12:20 pm']],
 ];
 ?>
-<link rel="stylesheet" href="css/mim-theme.css">
+<link rel="stylesheet" href="css/mim-theme.css?v=3">
 <main class="mx">
-<div class="hero"><h1>Dance Class</h1><p><a href="index">Home</a> / Class</p></div>
+<?php require 'include/banner.php'; ?>
 
 <section class="t-floor"><div class="container"><div class="row">
 <?php foreach ($main as $key => [$img, $name, $text]): ?>
