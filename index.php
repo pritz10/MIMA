@@ -144,8 +144,18 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
 .mx .t-paper h2, .mx .t-sun h2 { background:none; color:#140a02; animation:none; text-shadow:3px 3px 0 #fff; }
 .mx .t-sun .box { background:#140a28; }
 .mx .t-curtain .box { background:rgba(10,4,4,.82); }
-.mx-note { position:fixed; bottom:-40px; z-index:998; pointer-events:none; font-size:26px; animation:rise 9s linear forwards; }
-@keyframes rise { 10% { opacity:.9; } 100% { transform:translate(60px,-105vh) rotate(40deg); opacity:0; } }
+
+/* ---- Logo showcase ---- */
+.mx .logo-stage { text-align:center; padding:72px 12px 56px; background:radial-gradient(circle at 50% 38%, #5a2600 0, #1a0d05 38%, #07060a 70%); }
+.mx .logo-ring { position:relative; width:min(340px,80vw); aspect-ratio:1; margin:0 auto 32px; display:grid; place-items:center; }
+.mx .logo-ring::before { content:''; position:absolute; inset:0; border-radius:50%; background:conic-gradient(#ff7a00,#ffd23f,#35d6ff,#6a1bd1,#ff7a00); animation:spin 6s linear infinite; }
+.mx .logo-ring::after { content:''; position:absolute; inset:-14px; border-radius:50%; border:2px dashed rgba(255,210,63,.6); animation:spin 20s linear infinite reverse; }
+.mx .logo-disc { position:relative; z-index:1; width:calc(100% - 14px); height:calc(100% - 14px); border-radius:50%; background:#fff; display:grid; place-items:center; overflow:hidden; box-shadow:0 0 70px rgba(255,122,0,.6); }
+.mx .logo-disc img { width:78%; height:auto; animation:float 3.5s ease-in-out infinite; }
+.mx .logo-disc::after { content:''; position:absolute; top:0; bottom:0; left:-70%; width:35%; transform:skewX(-20deg); background:linear-gradient(90deg,transparent,rgba(255,200,80,.55),transparent); animation:shine 3.5s ease-in-out infinite; }
+@keyframes float { 50% { transform:translateY(-10px) scale(1.05); } }
+.mx .logo-stage h2 { margin-bottom:8px; }
+.mx .logo-stage p { color:#ffd23f; font-weight:600; margin:0; }
 </style>
 
 <main class="mx">
@@ -174,6 +184,12 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
 <div class="eq" aria-hidden="true"><i style="animation-delay:-0.00s"></i><i style="animation-delay:-0.37s"></i><i style="animation-delay:-0.74s"></i><i style="animation-delay:-1.11s"></i><i style="animation-delay:-1.48s"></i><i style="animation-delay:-0.05s"></i><i style="animation-delay:-0.42s"></i><i style="animation-delay:-0.79s"></i><i style="animation-delay:-1.16s"></i><i style="animation-delay:-1.53s"></i><i style="animation-delay:-0.10s"></i><i style="animation-delay:-0.47s"></i><i style="animation-delay:-0.84s"></i><i style="animation-delay:-1.21s"></i><i style="animation-delay:-1.58s"></i><i style="animation-delay:-0.15s"></i><i style="animation-delay:-0.52s"></i><i style="animation-delay:-0.89s"></i><i style="animation-delay:-1.26s"></i><i style="animation-delay:-1.63s"></i><i style="animation-delay:-0.20s"></i><i style="animation-delay:-0.57s"></i><i style="animation-delay:-0.94s"></i><i style="animation-delay:-1.31s"></i></div>
 </div>
 <div class="tape" aria-hidden="true"><div><span>★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE ★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE ★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE </span><span>★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE ★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE ★ HIP-HOP ★ GYMNASTICS ★ SEMI-CLASSICAL ★ FREESTYLE </span></div></div>
+
+<section class="logo-stage" aria-label="MIM Dance Academy logo">
+  <div class="logo-ring reveal"><div class="logo-disc"><img src="files/Images/log.PNG" alt="Music In Motion Dance Academy logo"></div></div>
+  <h2 class="reveal">Music In Motion</h2>
+  <p class="reveal">Dance Academy, established 2014</p>
+</section>
 
 <section class="t-paper"><div class="container">
   <h2 class="reveal">What makes MIM different?</h2>
@@ -363,18 +379,5 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
     if (on) requestAnimationFrame(draw);
   }
 })();
-</script>
-<script>
-/* Music notes floating up */
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () {
-  if (document.hidden) return;
-  var n = document.createElement('span');
-  n.className = 'mx-note'; n.setAttribute('aria-hidden', 'true');
-  n.textContent = Math.random() < .5 ? '♪' : '♫';
-  n.style.left = Math.random() * 92 + 'vw';
-  n.style.color = ['#ffd23f', '#ff7a00', '#35d6ff', '#b47bff'][Math.floor(Math.random() * 4)];
-  document.body.appendChild(n);
-  setTimeout(function () { n.remove(); }, 9000);
-}, 1400);
 </script>
 <?php require_once 'include/footer.php'; ?>
