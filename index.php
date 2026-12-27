@@ -146,28 +146,6 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
 .mx .t-curtain .box { background:rgba(10,4,4,.82); }
 .mx-note { position:fixed; bottom:-40px; z-index:998; pointer-events:none; font-size:26px; animation:rise 9s linear forwards; }
 @keyframes rise { 10% { opacity:.9; } 100% { transform:translate(60px,-105vh) rotate(40deg); opacity:0; } }
-
-.mx .ticker { overflow:hidden; white-space:nowrap; background:#f5b82e; color:#0a1230; font-weight:800; padding:10px 0; }
-.mx .ticker div { display:inline-block; animation:run 30s linear infinite; }
-.mx .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; padding-top:28px; padding-bottom:28px; }
-.mx .tiles > div { background:#0a1230; border:2px solid #f5b82e; border-radius:18px; padding:16px; text-align:center; color:#fff; }
-.mx .tiles b { display:block; font-size:30px; } .mx .tiles small { display:block; color:#f5b82e; } .mx .tiles strong { font-size:15px; }
-.mx .faq { background:#0a1230; border:1px solid #f5b82e; border-radius:16px; padding:16px 20px; margin-bottom:12px; }
-.mx .faq summary { color:#fff; font-weight:700; cursor:pointer; }
-.mx .faq p { margin:10px 0 0; }
-/* ---- Light theme ---- */
-[data-theme="light"] .mx { background:#fffaf0; color:#0a1230; }
-[data-theme="light"] .mx p, [data-theme="light"] .mx li { color:#33384d; }
-[data-theme="light"] .mx .t-floor, [data-theme="light"] .mx .t-teal { background:linear-gradient(#fff3d1,#fffaf0); }
-[data-theme="light"] .mx .t-brick, [data-theme="light"] .mx .t-curtain { background:repeating-linear-gradient(90deg,#ffe9c2 0,#fff8e8 40px,#ffe9c2 80px); }
-[data-theme="light"] .mx .t-vinyl { background:#e6f4f6; }
-[data-theme="light"] .mx .t-purple { background:radial-gradient(rgba(106,27,209,.2) 3px,transparent 4px) 0 0/48px 48px, #f3ecff; }
-[data-theme="light"] .mx h2:not(#_) { background:none; color:#0a1230; -webkit-text-fill-color:#0a1230; animation:none; text-shadow:none; }
-[data-theme="light"] .mx .box, [data-theme="light"] .mx .tiles > div, [data-theme="light"] .mx .faq { background:#fff; color:#0a1230; }
-[data-theme="light"] .mx .box h4, [data-theme="light"] .mx .box h5, [data-theme="light"] .mx .faq summary, [data-theme="light"] .mx h6.text-white, [data-theme="light"] .mx h5.text-white { color:#0a1230 !important; }
-[data-theme="light"] .mx .tiles small { color:#a35200; }
-[data-theme="light"] .mx .panel p { color:#fff; }
-[data-theme="light"] .mx .beat span:nth-child(4) { -webkit-text-stroke:2px #0a1230; }
 </style>
 
 <main class="mx">
@@ -187,12 +165,6 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
   <?php controls('myCarousel'); ?>
 </div>
 
-<div class="ticker" aria-hidden="true"><div><span><?= str_repeat('★ Dance ★ Learn ★ Grow together ★ Estd 2014 ', 4) ?></span><span><?= str_repeat('★ Dance ★ Learn ★ Grow together ★ Estd 2014 ', 4) ?></span></div></div>
-<div class="tiles container">
-  <?php foreach ([['📅','Weekend classes','Saturday and Sunday'],['💃','Styles','All style, classical, gymnastics'],['🏆','Since','2014'],['📞','Call us','89182 12479']] as [$ic,$k,$v]): ?>
-  <div class="reveal"><b><?= $ic ?></b><small><?= $k ?></small><strong><?= $v ?></strong></div>
-  <?php endforeach; ?>
-</div>
 <div class="quick">
   <a class="btn-m" href="tel:+918918212479"><i class="fas fa-phone"></i> Call 89182 12479</a>
   <a class="btn-m" href="https://api.whatsapp.com/send?phone=918918212479"><i class="fab fa-whatsapp"></i> WhatsApp us</a>
@@ -312,13 +284,6 @@ $form = 'https://forms.gle/j4pdq6c4mpSUvvoF6';
 <section class="t-teal alt"><div class="container text-center">
   <h2 class="reveal">Schedule program</h2>
   <img class="img-fluid rounded reveal" src="files/Images/rs.PNG" alt="Class schedule">
-</div></section>
-
-<section class="t-teal"><div class="container" style="max-width:760px">
-  <h2 class="reveal">Good to know</h2>
-  <?php foreach ([['When are classes held?','Regular classes run on Saturday and Sunday, 8 days a month.'],['What are the fees?','All style and gymnastics are ₹2k a month with ₹3k one time registration. Classical is ₹1.5k a month with ₹2.5k registration.'],['How do I register?','Tap any Register button and fill in the online form.'],['Are there other packages?','Yes: monthly, quarterly, half yearly and annual packages.']] as [$q,$ans]): ?>
-  <details class="faq reveal"><summary><?= $q ?></summary><p><?= $ans ?></p></details>
-  <?php endforeach; ?>
 </div></section>
 
 <section class="t-vinyl"><div class="container">
